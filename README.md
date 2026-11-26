@@ -30,10 +30,23 @@ tag and the `[DEMO]` prefix in `<title>`.
 Not touched, because this task was watermark-only:
 
 - The utility bar still shows the placeholder text **"Insert exact logo image"**.
-- The hero photo mount still shows the **"Load B&W photo"** upload control.
 - Content has not been checked against the practice's live site.
 - The banner does not auto-hide on scroll the way the other two previews do; the sticky
   header on this page would need offsetting for that to work.
+
+## Hero photograph (Fig. 01)
+
+`assets/hero-melbourne.jpg` is the supplied black-and-white Melbourne skyline, cropped to
+the 4:3 hero mount and saved at 2× (716×538) for retina screens. The source was 852×269 —
+a 3.17:1 panorama — so a 4:3 window can only show a 358px-wide slice; the left slice was
+chosen because it keeps St Paul's spire, the tower cluster and the river reflections.
+
+The frame's inline linework illustration and its load/replace/remove controls are hidden
+by the `has-photo` state, which is what the page's own photo code toggles.
+
+Source resolution is the limit here: an 852px-wide panorama cannot fill a 430px-wide hero
+at 2× without upscaling. A higher-resolution original, or a wider hero mount, would look
+sharper.
 
 ## Deployment
 

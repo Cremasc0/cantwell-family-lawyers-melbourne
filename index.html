@@ -2127,6 +2127,13 @@
       display: none;
     }
 
+    /* The hero photograph is supplied artwork, so the photo-replacement build
+       controls are hidden rather than shown over it. */
+    .photo-replace-btn,
+    .photo-remove-btn {
+      display: none !important;
+    }
+
     @media print {
       html,
       body {
@@ -2506,8 +2513,8 @@
 
           <!-- Right Column (5 cols): Fig. 01 Monochrome Melbourne Photo Mount -->
           <div class="hero-right">
-            <figure class="photo-figure" id="figure-fig-01">
-              <div class="photo-stage ratio-4-3" id="stage-fig-01">
+            <figure class="photo-figure has-photo" id="figure-fig-01">
+              <div class="photo-stage ratio-4-3 has-photo" id="stage-fig-01">
                 <span class="crop-mark crop-tl" aria-hidden="true"></span>
                 <span class="crop-mark crop-tr" aria-hidden="true"></span>
                 <span class="crop-mark crop-bl" aria-hidden="true"></span>
@@ -2587,7 +2594,7 @@
                   <line x1="24" y1="52" x2="96" y2="52" stroke="#1569B2" stroke-width="1.2" />
                 </svg>
 
-                <img id="img-fig-01" class="photo-img" src="" alt="Black-and-white photograph of Melbourne, Victoria">
+                <img id="img-fig-01" class="photo-img" src="assets/hero-melbourne.jpg" alt="Black-and-white photograph of the Melbourne CBD skyline and the Yarra River at night">
 
                 <div class="fig01-load-bar">
                   <label class="photo-upload-btn focus-target">
@@ -2603,7 +2610,7 @@
               </div>
 
               <figcaption class="photo-caption">
-                <span><strong>Fig. 01</strong> &mdash; Melbourne, Victoria</span>
+                <span><strong>Fig. 01</strong> &mdash; Melbourne CBD and the Yarra River, Victoria</span>
                 <button type="button" class="photo-remove-btn" data-remove="fig-01">Remove</button>
               </figcaption>
             </figure>
