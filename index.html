@@ -1,0 +1,4224 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- [DEMO LAYER] Title prefix marks the tab, bookmark and any link preview. -->
+  <title>[DEMO] Cantwell Family Lawyers — Melbourne Family Law</title>
+  <meta name="description" content="Cantwell Family Lawyers is a Melbourne family law practice in North Melbourne led by Accredited Specialist Melissa Cantwell. Advice on separation, divorce, parenting arrangements, property settlements, and financial agreements.">
+
+  <!-- [DEMO LAYER] Keeps the preview out of search results. Deliberately not
+       paired with a robots.txt Disallow: a blocked crawler can never read this
+       tag, so the URL could still be indexed from inbound links. -->
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <!-- Inline SVG Favicon matching the original circular blue-and-black Cantwell Family Lawyers emblem -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23FFFFFF'/%3E%3Ccircle cx='32' cy='32' r='26' fill='%231569B2' stroke='%23111315' stroke-width='2'/%3E%3Cpolygon points='32,29 14,53 50,53' fill='%23FFFFFF'/%3E%3Cpath d='M32,29 L42,13 L46,16' fill='none' stroke='%23111315' stroke-width='2'/%3E%3Cpath d='M16,49 L32,29' fill='none' stroke='%23111315' stroke-width='2'/%3E%3Cpath d='M16,49 A25,25 0 0,0 48,49 L45,45' fill='none' stroke='%23111315' stroke-width='2'/%3E%3C/svg%3E">
+
+  <!-- Google Fonts Only: Source Serif 4 (upright headings) + IBM Plex Sans (body, forms & tabular numerals) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS — STRICT BLACK, WHITE & LOGO BLUE PALETTE
+       ========================================================================== */
+    :root {
+      --ground: #FFFFFF;
+      --surface: #F4F6F9;
+      --ink: #111315;
+      --ink-secondary: #4A525D;
+      --rule: #D5DCE4;
+      --rule-strong: #111315;
+      --blue: #1569B2;
+      --blue-dark: #0E4F8A;
+      --blue-tint: #EDF4FA;
+
+      --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+      --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+
+      --max-w: 1180px;
+      --gutter: clamp(1.125rem, 3vw, 2.5rem);
+      --radius: 2px;
+    }
+
+    /* ==========================================================================
+       2. BASE RESET, TYPOGRAPHY & ACCESSIBILITY
+       ========================================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      background-color: var(--ground);
+      color: var(--ink);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: 1rem;
+      line-height: 1.62;
+      background-color: var(--ground);
+      color: var(--ink);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, p, ul, ol, dl, dt, dd, figure, figcaption, fieldset, legend {
+      margin: 0;
+    }
+
+    img,
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* Headings: Upright Source Serif 4, sentence case, tightly tracked, never italic accents */
+    h1, h2, h3 {
+      font-family: var(--font-serif);
+      font-style: normal;
+      font-weight: 500;
+      letter-spacing: -0.022em;
+      color: var(--ink);
+      font-optical-sizing: auto;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 4.6vw, 3.6rem);
+      line-height: 1.07;
+    }
+
+    h2 {
+      font-size: clamp(1.75rem, 3vw, 2.45rem);
+      line-height: 1.12;
+    }
+
+    h3 {
+      font-size: clamp(1.25rem, 1.9vw, 1.5rem);
+      line-height: 1.18;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Skip Link */
+    .skip-link {
+      position: absolute;
+      top: -120px;
+      left: 1rem;
+      z-index: 1000;
+      background-color: var(--ink);
+      color: var(--ground);
+      padding: 0.75rem 1.25rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-decoration: none;
+      border-radius: 0;
+    }
+
+    .skip-link:focus {
+      top: 1rem;
+      outline: 2px solid var(--blue);
+      outline-offset: 2px;
+    }
+
+    /* Accessible Brand Blue Focus Outlines */
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    label.focus-target:focus-within {
+      outline: 2px solid var(--blue);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: var(--gutter);
+      padding-right: var(--gutter);
+    }
+
+    .kicker {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--blue-dark);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 0.85rem;
+    }
+
+    /* ==========================================================================
+       3. BUTTONS, LINKS & UTILITY CONTROLS (0-2PX CORNERS, NO SHADOWS)
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0.7rem 1.4rem;
+      font-family: var(--font-sans);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      line-height: 1.2;
+      text-decoration: none;
+      border-radius: var(--radius);
+      border: 1px solid var(--ink);
+      cursor: pointer;
+      transition: background-color 130ms ease, color 130ms ease, border-color 130ms ease;
+    }
+
+    .btn-black {
+      background-color: var(--ink);
+      color: var(--ground);
+      border-color: var(--ink);
+    }
+
+    .btn-black:hover {
+      background-color: var(--blue-dark);
+      border-color: var(--blue-dark);
+      color: var(--ground);
+    }
+
+    .btn-blue {
+      background-color: var(--blue);
+      color: var(--ground);
+      border-color: var(--blue);
+    }
+
+    .btn-blue:hover {
+      background-color: var(--blue-dark);
+      border-color: var(--blue-dark);
+      color: var(--ground);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--ink);
+      color: var(--ground);
+    }
+
+    .btn-white {
+      background-color: var(--ground);
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .btn-white:hover {
+      background-color: var(--ink);
+      color: var(--ground);
+    }
+
+    .text-link {
+      color: var(--blue-dark);
+      text-decoration: underline;
+      text-decoration-color: var(--blue);
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      transition: color 120ms ease, text-decoration-color 120ms ease;
+    }
+
+    .text-link:hover {
+      color: var(--ink);
+      text-decoration-color: var(--ink);
+    }
+
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 36px;
+      min-width: 58px;
+      padding: 0.25rem 0.65rem;
+      background-color: transparent;
+      color: var(--ink-secondary);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color 120ms ease, color 120ms ease, background-color 120ms ease;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .copy-btn.is-copied {
+      border-color: var(--blue-dark);
+      color: var(--blue-dark);
+      background-color: var(--blue-tint);
+    }
+
+    /* ==========================================================================
+       4. TOP UTILITY BAR (SAFETY QUICK EXIT + DISCREET LOGO SWAP)
+       ========================================================================== */
+    .utility-bar {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--rule);
+      font-size: 0.8125rem;
+      color: var(--ink-secondary);
+    }
+
+    .utility-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 1.25rem;
+      padding-top: 0.5rem;
+      padding-bottom: 0.5rem;
+    }
+
+    .utility-left,
+    .utility-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem 0.9rem;
+    }
+
+    .utility-firm {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .utility-sep {
+      color: var(--rule);
+      user-select: none;
+    }
+
+    .utility-phone {
+      color: var(--ink);
+      font-weight: 600;
+      text-decoration: none;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .utility-phone:hover {
+      color: var(--blue-dark);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .logo-swap-trigger {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 0.15rem 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      border: 1px solid var(--rule);
+      background-color: var(--ground);
+      border-radius: var(--radius);
+      cursor: pointer;
+    }
+
+    .logo-swap-trigger:hover {
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .logo-reset-btn {
+      display: none;
+      background: transparent;
+      border: 0;
+      padding: 0.15rem 0.25rem;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      color: var(--blue-dark);
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .logo-reset-btn.is-visible {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* Quick Exit Safety Control (Australian Family Law Best Practice) */
+    .quick-exit-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 34px;
+      padding: 0.25rem 0.7rem;
+      background-color: var(--ground);
+      color: var(--ink);
+      border: 1px solid var(--ink);
+      border-radius: var(--radius);
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+    }
+
+    .quick-exit-btn:hover {
+      background-color: var(--ink);
+      color: var(--ground);
+    }
+
+    /* ==========================================================================
+       5. STICKY HEADER & ORIGINAL CANTWELL LOGO LOCKUP
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--ground);
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      min-height: 78px;
+      padding-top: 0.65rem;
+      padding-bottom: 0.65rem;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .brand-svg {
+      height: 48px;
+      width: auto;
+    }
+
+    .brand-custom-img {
+      display: none;
+      max-height: 50px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .brand-link.has-custom-logo .brand-svg {
+      display: none;
+    }
+
+    .brand-link.has-custom-logo .brand-custom-img {
+      display: block;
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-list {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0.5rem 0.85rem;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 2px solid transparent;
+      transition: color 120ms ease, border-color 120ms ease;
+    }
+
+    .nav-link:hover {
+      color: var(--blue-dark);
+      border-bottom-color: var(--blue);
+    }
+
+    .header-cta {
+      margin-left: 0.75rem;
+      min-height: 44px;
+      padding: 0.55rem 1.2rem;
+      font-size: 0.875rem;
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      min-width: 82px;
+      padding: 0.5rem 0.9rem;
+      background-color: transparent;
+      color: var(--ink);
+      border: 1px solid var(--ink);
+      border-radius: var(--radius);
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .menu-toggle:hover {
+      background-color: var(--ink);
+      color: var(--ground);
+    }
+
+    .mobile-drawer {
+      display: none;
+      background-color: var(--ground);
+      border-top: 1px solid var(--rule);
+    }
+
+    .mobile-drawer.is-open {
+      display: block;
+    }
+
+    .mobile-nav-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .mobile-nav-list li {
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .mobile-nav-list li:last-child {
+      border-bottom: none;
+      padding: 1rem 0;
+    }
+
+    .mobile-nav-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 50px;
+      padding: 0.75rem 0;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .mobile-nav-link:hover {
+      color: var(--blue-dark);
+    }
+
+    .mobile-nav-idx {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--blue-dark);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ==========================================================================
+       6. BLACK-AND-WHITE EDITORIAL PHOTO MOUNTS (FIG. 01, 02, 03)
+       ========================================================================== */
+    .photo-figure {
+      background-color: var(--ground);
+      border: 1px solid var(--rule-strong);
+      border-radius: 0;
+    }
+
+    .photo-stage {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ratio-4-3 {
+      aspect-ratio: 4 / 3;
+    }
+
+    .ratio-3-4 {
+      aspect-ratio: 3 / 4;
+    }
+
+    .ratio-16-10 {
+      aspect-ratio: 16 / 10;
+    }
+
+    /* Architectural crop marks on empty frames */
+    .crop-mark {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .crop-tl { top: 10px; left: 10px; border-top: 1px solid var(--ink); border-left: 1px solid var(--ink); }
+    .crop-tr { top: 10px; right: 10px; border-top: 1px solid var(--ink); border-right: 1px solid var(--ink); }
+    .crop-bl { bottom: 10px; left: 10px; border-bottom: 1px solid var(--ink); border-left: 1px solid var(--ink); }
+    .crop-br { bottom: 10px; right: 10px; border-bottom: 1px solid var(--ink); border-right: 1px solid var(--ink); }
+
+    .photo-stage.has-photo .crop-mark {
+      display: none;
+    }
+
+    /* Uploaded photographs automatically render in crisp black-and-white monochrome */
+    .photo-img {
+      display: none;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%) contrast(1.05);
+    }
+
+    .photo-stage.has-photo .photo-img {
+      display: block;
+    }
+
+    /* Fig. 01 Monochrome Architectural Melbourne Skyline Linework */
+    .melbourne-linework {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .photo-stage.has-photo .melbourne-linework {
+      display: none;
+    }
+
+    .fig01-load-bar {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      z-index: 4;
+    }
+
+    .photo-stage.has-photo .fig01-load-bar {
+      display: none;
+    }
+
+    /* Empty mount interior for Fig. 02 and Fig. 03 */
+    .photo-empty-box {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      padding: 1.5rem 1.25rem;
+      max-width: 19rem;
+    }
+
+    .photo-stage.has-photo .photo-empty-box {
+      display: none;
+    }
+
+    .photo-plate-id {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--blue-dark);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .photo-plate-divider {
+      width: 32px;
+      height: 1px;
+      background-color: var(--blue);
+      margin: 0.65rem auto;
+    }
+
+    .photo-plate-heading {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      color: var(--ink);
+      line-height: 1.25;
+      margin-bottom: 0.4rem;
+    }
+
+    .photo-plate-copy {
+      font-size: 0.8125rem;
+      color: var(--ink-secondary);
+      line-height: 1.48;
+      margin-bottom: 1rem;
+    }
+
+    .photo-upload-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 0.45rem 0.9rem;
+      background-color: var(--ground);
+      color: var(--ink);
+      border: 1px solid var(--ink);
+      border-radius: var(--radius);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 120ms ease, color 120ms ease;
+    }
+
+    .photo-upload-btn:hover {
+      background-color: var(--ink);
+      color: var(--ground);
+    }
+
+    /* Subtle Replace button on hover/focus once image is loaded */
+    .photo-replace-btn {
+      display: none;
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      z-index: 5;
+      min-height: 36px;
+      padding: 0.3rem 0.7rem;
+      background-color: rgba(255, 255, 255, 0.94);
+      color: var(--ink);
+      border: 1px solid var(--ink);
+      border-radius: var(--radius);
+      font-size: 0.75rem;
+      font-weight: 500;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 140ms ease, background-color 120ms ease, color 120ms ease;
+    }
+
+    .photo-stage.has-photo .photo-replace-btn {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .photo-stage.has-photo:hover .photo-replace-btn,
+    .photo-stage.has-photo:focus-within .photo-replace-btn {
+      opacity: 1;
+    }
+
+    @media (hover: none) {
+      .photo-stage.has-photo .photo-replace-btn {
+        opacity: 1;
+      }
+    }
+
+    .photo-replace-btn:hover {
+      background-color: var(--ink);
+      color: var(--ground);
+    }
+
+    .photo-caption {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem 1rem;
+      padding: 0.7rem 0.95rem;
+      background-color: var(--ground);
+      font-size: 0.8125rem;
+      color: var(--ink-secondary);
+    }
+
+    .photo-caption strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .photo-remove-btn {
+      display: none;
+      background: transparent;
+      border: 0;
+      padding: 0.2rem 0;
+      min-height: 30px;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--blue-dark);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+
+    .photo-figure.has-photo .photo-remove-btn {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* ==========================================================================
+       7. EDITORIAL HERO (ASYMMETRIC 12-COL GRID ON CRISP WHITE)
+       ========================================================================== */
+    .hero-section {
+      padding-top: clamp(2.25rem, 4.8vw, 4rem);
+      padding-bottom: clamp(2.75rem, 5.2vw, 4.5rem);
+      border-bottom: 1px solid var(--rule-strong);
+      background-color: var(--ground);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .hero-title {
+      max-width: 19ch;
+      margin-bottom: 1.35rem;
+    }
+
+    .hero-lead {
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      color: var(--ink-secondary);
+      max-width: 58ch;
+      margin-bottom: 1.75rem;
+    }
+
+    /* Ruled 2-column direct-contact strip directly under hero copy */
+    .hero-contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      border-top: 1px solid var(--rule-strong);
+      border-bottom: 1px solid var(--rule-strong);
+      margin-bottom: 1.85rem;
+    }
+
+    .hero-contact-cell {
+      padding: 0.85rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .hero-contact-cell:last-child {
+      border-bottom: none;
+    }
+
+    .hero-cell-label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+      margin-bottom: 0.25rem;
+    }
+
+    .hero-cell-value {
+      font-size: 0.9375rem;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+
+    .hero-cell-link {
+      color: var(--ink);
+      font-weight: 500;
+      text-decoration: underline;
+      text-decoration-color: var(--rule);
+      text-underline-offset: 3px;
+    }
+
+    .hero-cell-link:hover {
+      color: var(--blue-dark);
+      text-decoration-color: var(--blue-dark);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    /* ==========================================================================
+       8. SHARED EDITORIAL SECTION STRUCTURE
+       ========================================================================== */
+    .editorial-section {
+      padding-top: clamp(3rem, 6vw, 5rem);
+      padding-bottom: clamp(3rem, 6vw, 5rem);
+      border-bottom: 1px solid var(--rule-strong);
+      background-color: var(--ground);
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.15rem;
+      padding-bottom: 1.85rem;
+      border-bottom: 1px solid var(--rule-strong);
+      margin-bottom: 2.25rem;
+    }
+
+    .section-head-copy {
+      font-size: 0.96875rem;
+      line-height: 1.62;
+      color: var(--ink-secondary);
+      max-width: 50ch;
+    }
+
+    /* ==========================================================================
+       9. HERO FEATURE — FORM CFL-01 (INITIAL CONSULTATION CHECKLIST)
+       ========================================================================== */
+    .form-cfl-sheet {
+      background-color: var(--surface);
+      border: 1px solid var(--rule-strong);
+      border-top: 2px solid var(--ink);
+      border-radius: 0;
+    }
+
+    .cfl-masthead {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      padding: 1.1rem 1.5rem;
+      background-color: var(--ground);
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    .cfl-code-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 1rem;
+    }
+
+    .cfl-stamp {
+      display: inline-block;
+      padding: 0.2rem 0.55rem;
+      border: 1px solid var(--blue);
+      color: var(--blue-dark);
+      background-color: var(--blue-tint);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cfl-meta-title {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .cfl-counter {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--blue-dark);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cfl-counter.is-complete {
+      color: var(--ink);
+    }
+
+    .cfl-progress-bar {
+      width: 100%;
+      height: 2px;
+      background-color: var(--rule);
+    }
+
+    .cfl-progress-fill {
+      width: 0%;
+      height: 100%;
+      background-color: var(--blue);
+      transition: width 180ms ease;
+    }
+
+    .cfl-part {
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    .cfl-part:last-of-type {
+      border-bottom: none;
+    }
+
+    .cfl-part-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.4rem 1rem;
+      padding: 0.7rem 1.5rem;
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .cfl-part-heading {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .cfl-part-sub {
+      font-size: 0.8125rem;
+      color: var(--ink-secondary);
+    }
+
+    .cfl-reset-ticks {
+      background: transparent;
+      border: 0;
+      padding: 0.15rem 0;
+      font-family: var(--font-sans);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--blue-dark);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+
+    .cfl-reset-ticks.is-hidden {
+      display: none;
+    }
+
+    /* Five Square Ruled Matter Tabs */
+    .cfl-tabs {
+      display: grid;
+      grid-template-columns: 1fr;
+      background-color: var(--ground);
+    }
+
+    .cfl-tab {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-height: 50px;
+      padding: 0.85rem 1.25rem;
+      background-color: var(--ground);
+      border: 0;
+      border-bottom: 1px solid var(--rule);
+      text-align: left;
+      font-family: var(--font-sans);
+      font-size: 0.90625rem;
+      font-weight: 500;
+      color: var(--ink);
+      cursor: pointer;
+      transition: background-color 120ms ease, color 120ms ease;
+    }
+
+    .cfl-tab:last-child {
+      border-bottom: none;
+    }
+
+    .cfl-tab:hover {
+      background-color: var(--surface);
+    }
+
+    .cfl-tab[aria-selected="true"] {
+      background-color: var(--blue-tint);
+      color: var(--blue-dark);
+      font-weight: 600;
+      box-shadow: inset 3px 0 0 0 var(--blue);
+    }
+
+    .cfl-tab-num {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .cfl-tab[aria-selected="true"] .cfl-tab-num {
+      color: var(--blue-dark);
+    }
+
+    /* Numbered Checklist Rows (01-05) */
+    .cfl-rows {
+      background-color: var(--surface);
+    }
+
+    .cfl-row {
+      display: grid;
+      grid-template-columns: 2.75rem 46px 1fr;
+      align-items: start;
+      border-bottom: 1px solid var(--rule);
+      transition: background-color 120ms ease;
+    }
+
+    .cfl-row:last-child {
+      border-bottom: none;
+    }
+
+    .cfl-row:hover {
+      background-color: var(--ground);
+    }
+
+    .cfl-row.is-checked {
+      background-color: var(--blue-tint);
+    }
+
+    .cfl-row-num {
+      padding: 1.05rem 0 1.05rem 1.5rem;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cfl-row.is-checked .cfl-row-num {
+      color: var(--blue-dark);
+    }
+
+    .cfl-check-cell {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
+      padding-top: 1.05rem;
+      cursor: pointer;
+    }
+
+    .cfl-check-cell input[type="checkbox"] {
+      position: absolute;
+      opacity: 0;
+      width: 44px;
+      height: 44px;
+      top: 0.2rem;
+      left: 0;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .cfl-checkbox-box {
+      width: 19px;
+      height: 19px;
+      border: 1.25px solid var(--ink);
+      border-radius: 1px;
+      background-color: var(--ground);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 120ms ease, border-color 120ms ease;
+    }
+
+    .cfl-check-cell input[type="checkbox"]:focus-visible + .cfl-checkbox-box {
+      outline: 2px solid var(--blue);
+      outline-offset: 2px;
+    }
+
+    .cfl-row.is-checked .cfl-checkbox-box {
+      background-color: var(--blue);
+      border-color: var(--blue);
+    }
+
+    .cfl-tick-svg {
+      width: 12px;
+      height: 12px;
+      stroke: var(--ground);
+      stroke-width: 2.25;
+      fill: none;
+      opacity: 0;
+    }
+
+    .cfl-row.is-checked .cfl-tick-svg {
+      opacity: 1;
+    }
+
+    .cfl-row-label {
+      display: block;
+      padding: 0.95rem 1.5rem 0.95rem 0.35rem;
+      cursor: pointer;
+    }
+
+    .cfl-item-title {
+      display: block;
+      font-size: 0.96875rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.4;
+      margin-bottom: 0.2rem;
+    }
+
+    .cfl-item-desc {
+      display: block;
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
+      line-height: 1.52;
+    }
+
+    .cfl-row.is-checked .cfl-item-title {
+      text-decoration: line-through;
+      text-decoration-thickness: 1px;
+      color: var(--ink-secondary);
+    }
+
+    .cfl-row.is-checked .cfl-item-desc {
+      opacity: 0.76;
+    }
+
+    /* Statutory Time Limit & Practice Note Box */
+    .cfl-note-section {
+      padding: 1.25rem 1.5rem;
+      background-color: var(--ground);
+    }
+
+    .cfl-statutory-box {
+      border-left: 3px solid var(--blue);
+      background-color: var(--surface);
+      padding: 1rem 1.25rem;
+    }
+
+    .cfl-statutory-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--blue-dark);
+      margin-bottom: 0.4rem;
+    }
+
+    .cfl-statutory-text {
+      font-size: 0.90625rem;
+      line-height: 1.62;
+      color: var(--ink);
+      max-width: 78ch;
+    }
+
+    /* Form CFL-01 Footer Actions */
+    .cfl-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 1.5rem;
+      background-color: var(--surface);
+      border-top: 1px solid var(--rule-strong);
+    }
+
+    .cfl-footer-note {
+      font-size: 0.8125rem;
+      color: var(--ink-secondary);
+    }
+
+    .cfl-footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .print-only-header,
+    .print-only-footer {
+      display: none;
+    }
+
+    /* ==========================================================================
+       10. AREAS OF PRACTICE LEDGER (FILTERABLE 2-COLUMN RULED INDEX)
+       ========================================================================== */
+    .filter-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 0.25rem;
+    }
+
+    .filter-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 1.35rem;
+    }
+
+    .filter-btn {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0.5rem 0;
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      font-family: var(--font-sans);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: color 120ms ease, border-color 120ms ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--ink);
+    }
+
+    .filter-btn.is-active {
+      color: var(--blue-dark);
+      border-bottom-color: var(--blue);
+      font-weight: 600;
+    }
+
+    .filter-status {
+      font-size: 0.8125rem;
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .practice-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    .practice-entry {
+      padding: 1.75rem 0;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.15rem;
+    }
+
+    .practice-entry.is-hidden {
+      display: none;
+    }
+
+    .practice-entry-head {
+      display: grid;
+      grid-template-columns: 2.5rem 1fr;
+      gap: 0.75rem;
+      align-items: start;
+    }
+
+    .practice-num {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--blue-dark);
+      font-variant-numeric: tabular-nums;
+      padding-top: 0.22rem;
+    }
+
+    .practice-tag {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+      margin-top: 0.25rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .practice-desc {
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      color: var(--ink);
+      margin-bottom: 0.85rem;
+    }
+
+    .practice-bullets {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.4rem;
+    }
+
+    .practice-bullets li {
+      position: relative;
+      padding-left: 1rem;
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
+      line-height: 1.48;
+    }
+
+    .practice-bullets li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.58em;
+      width: 5px;
+      height: 5px;
+      background-color: var(--blue);
+    }
+
+    .practice-entry-foot {
+      padding-left: 3.25rem;
+    }
+
+    .practice-jump-btn {
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 0.25rem 0;
+      background: transparent;
+      border: 0;
+      font-family: var(--font-sans);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--blue-dark);
+      text-decoration: underline;
+      text-decoration-color: var(--blue);
+      text-underline-offset: 4px;
+      cursor: pointer;
+    }
+
+    .practice-jump-btn:hover {
+      color: var(--ink);
+      text-decoration-color: var(--ink);
+    }
+
+    /* ==========================================================================
+       11. PRACTICE APPROACH & COSTS TRANSPARENCY (ASYMMETRIC 12-COL)
+       ========================================================================== */
+    .approach-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.75rem;
+      align-items: start;
+    }
+
+    .approach-specialist-note {
+      padding: 1.25rem 1.35rem;
+      background-color: var(--surface);
+      border: 1px solid var(--rule);
+      border-left: 3px solid var(--ink);
+      margin-bottom: 2rem;
+    }
+
+    .approach-specialist-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--blue-dark);
+      margin-bottom: 0.35rem;
+    }
+
+    .approach-specialist-copy {
+      font-size: 0.9375rem;
+      line-height: 1.62;
+      color: var(--ink);
+    }
+
+    .principles-list {
+      border-top: 1px solid var(--rule-strong);
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    .principle-row {
+      display: grid;
+      grid-template-columns: 2.75rem 1fr;
+      gap: 0.85rem;
+      padding: 1.65rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .principle-row:last-child {
+      border-bottom: none;
+    }
+
+    .principle-num {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--blue-dark);
+      font-variant-numeric: tabular-nums;
+      padding-top: 0.25rem;
+    }
+
+    .principle-body h3 {
+      margin-bottom: 0.55rem;
+    }
+
+    .principle-body p {
+      font-size: 0.96875rem;
+      line-height: 1.65;
+      color: var(--ink-secondary);
+      max-width: 58ch;
+    }
+
+    .approach-photos-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    /* ==========================================================================
+       12. CONFIDENTIAL CONSULTATION & OFFICE CONTACT
+       ========================================================================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.75rem;
+      align-items: start;
+    }
+
+    .office-ledger-heading {
+      margin-bottom: 1.15rem;
+    }
+
+    .office-ledger {
+      border-top: 1px solid var(--rule-strong);
+      border-bottom: 1px solid var(--rule-strong);
+      margin-bottom: 1.5rem;
+    }
+
+    .ledger-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.95rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .ledger-row:last-child {
+      border-bottom: none;
+    }
+
+    .ledger-main {
+      min-width: 0;
+    }
+
+    .ledger-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+      margin-bottom: 0.25rem;
+    }
+
+    .ledger-val {
+      font-size: 0.96875rem;
+      color: var(--ink);
+      word-break: break-word;
+    }
+
+    .ledger-sub {
+      display: block;
+      font-size: 0.8125rem;
+      color: var(--ink-secondary);
+      margin-top: 0.2rem;
+      line-height: 1.5;
+    }
+
+    .safe-contact-box {
+      padding: 1.15rem 1.25rem;
+      background-color: var(--surface);
+      border: 1px solid var(--rule);
+      border-left: 3px solid var(--blue);
+    }
+
+    .safe-contact-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--blue-dark);
+      margin-bottom: 0.35rem;
+    }
+
+    .safe-contact-copy {
+      font-size: 0.875rem;
+      line-height: 1.58;
+      color: var(--ink-secondary);
+    }
+
+    /* Confidential Enquiry Form Sheet */
+    .enquiry-sheet {
+      background-color: var(--surface);
+      border: 1px solid var(--rule-strong);
+      border-radius: 0;
+      padding: clamp(1.35rem, 3vw, 2.25rem);
+    }
+
+    .enquiry-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1.4rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .enquiry-req-hint {
+      font-size: 0.8125rem;
+      color: var(--ink-secondary);
+    }
+
+    .req-mark {
+      color: var(--blue-dark);
+      font-weight: 700;
+    }
+
+    .attached-notice {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      padding: 0.8rem 1rem;
+      margin-bottom: 1.35rem;
+      background-color: var(--blue-tint);
+      border: 1px solid var(--blue);
+      font-size: 0.8125rem;
+      color: var(--ink);
+    }
+
+    .attached-notice.is-visible {
+      display: flex;
+    }
+
+    .attached-clear-btn {
+      background: transparent;
+      border: 0;
+      padding: 0.2rem 0;
+      font-family: var(--font-sans);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--blue-dark);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+
+    .enquiry-stack {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.15rem;
+    }
+
+    .field-row-two {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.15rem;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .field-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .field-input,
+    .field-select,
+    .field-textarea {
+      width: 100%;
+      min-height: 46px;
+      padding: 0.65rem 0.85rem;
+      font-family: var(--font-sans);
+      font-size: 0.96875rem;
+      line-height: 1.45;
+      color: var(--ink);
+      background-color: var(--ground);
+      border: 1px solid var(--ink);
+      border-radius: var(--radius);
+      appearance: none;
+    }
+
+    .field-select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%23111315' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.9rem center;
+      padding-right: 2.5rem;
+    }
+
+    .field-textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .field-input[aria-invalid="true"],
+    .field-select[aria-invalid="true"],
+    .field-textarea[aria-invalid="true"] {
+      border-color: var(--blue-dark);
+      background-color: var(--blue-tint);
+    }
+
+    .callback-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .callback-radio {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-height: 44px;
+      padding: 0.45rem 0.85rem;
+      background-color: var(--ground);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .callback-radio:has(input:checked) {
+      border-color: var(--blue);
+      background-color: var(--blue-tint);
+      color: var(--blue-dark);
+    }
+
+    .callback-radio input {
+      accent-color: var(--blue);
+      width: 16px;
+      height: 16px;
+      margin: 0;
+    }
+
+    .privacy-check-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.75rem 0.9rem;
+      background-color: var(--ground);
+      border: 1px solid var(--rule);
+      cursor: pointer;
+    }
+
+    .privacy-check-wrap input {
+      width: 20px;
+      height: 20px;
+      margin: 0.1rem 0 0 0;
+      accent-color: var(--blue);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .privacy-check-text {
+      font-size: 0.84375rem;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+    }
+
+    .field-error {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--blue-dark);
+      min-height: 1.1em;
+    }
+
+    .enquiry-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      padding-top: 0.35rem;
+    }
+
+    .confirmation-notice {
+      display: none;
+      margin-top: 1.5rem;
+      padding: 1.35rem 1.4rem;
+      background-color: var(--ground);
+      border: 1px solid var(--rule-strong);
+      border-left: 3px solid var(--blue);
+    }
+
+    .confirmation-notice.is-visible {
+      display: block;
+    }
+
+    .confirmation-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 0.45rem;
+    }
+
+    .confirmation-ref {
+      color: var(--blue-dark);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .confirmation-body {
+      font-size: 0.90625rem;
+      line-height: 1.6;
+      color: var(--ink-secondary);
+    }
+
+    /* ==========================================================================
+       13. LIGHT EDITORIAL FOOTER (CRISP WHITE GROUND, 1PX BLACK TOP BORDER)
+       ========================================================================== */
+    .site-footer {
+      background-color: var(--ground);
+      padding-top: 3rem;
+      padding-bottom: 3rem;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.25rem;
+      padding-bottom: 2.25rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .footer-blurb {
+      margin-top: 1rem;
+      font-size: 0.90625rem;
+      line-height: 1.6;
+      color: var(--ink-secondary);
+      max-width: 42ch;
+    }
+
+    .footer-logo-actions {
+      margin-top: 1.15rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .footer-heading {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 0.85rem;
+    }
+
+    .footer-nav-list,
+    .footer-office-list {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-size: 0.90625rem;
+      color: var(--ink-secondary);
+    }
+
+    .footer-nav-list a,
+    .footer-office-list a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      color: var(--ink-secondary);
+      text-decoration: none;
+    }
+
+    .footer-nav-list a:hover,
+    .footer-office-list a:hover {
+      color: var(--blue-dark);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .footer-bottom {
+      padding-top: 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+      font-size: 0.8125rem;
+      line-height: 1.58;
+      color: var(--ink-secondary);
+    }
+
+    /* ==========================================================================
+       14. RESPONSIVE BREAKPOINTS (MOBILE-FIRST -> TABLET & DESKTOP)
+       ========================================================================== */
+    @media (min-width: 640px) {
+      .hero-contact-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .hero-contact-cell {
+        padding: 0.85rem 1.25rem 0.85rem 0;
+        border-right: 1px solid var(--rule);
+      }
+
+      .hero-contact-cell:nth-child(2n) {
+        padding: 0.85rem 0 0.85rem 1.25rem;
+        border-right: none;
+      }
+
+      .hero-contact-cell:nth-last-child(-n+2) {
+        border-bottom: none;
+      }
+
+      .field-row-two {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .cfl-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .cfl-tab {
+        border-right: 1px solid var(--rule);
+      }
+
+      .cfl-tab:nth-child(2n) {
+        border-right: none;
+      }
+
+      .cfl-tab:last-child {
+        grid-column: 1 / -1;
+        border-right: none;
+      }
+    }
+
+    @media (min-width: 900px) {
+      .desktop-nav {
+        display: flex;
+      }
+
+      .menu-toggle,
+      .mobile-drawer {
+        display: none !important;
+      }
+
+      /* 12-Column Asymmetric Hero */
+      .hero-grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 3rem;
+      }
+
+      .hero-left {
+        grid-column: 1 / span 7;
+      }
+
+      .hero-right {
+        grid-column: 8 / span 5;
+      }
+
+      /* Section Headers */
+      .section-head {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 2.5rem;
+        align-items: end;
+      }
+
+      .section-head-left {
+        grid-column: 1 / span 7;
+      }
+
+      .section-head-right {
+        grid-column: 8 / span 5;
+      }
+
+      /* 5-Column Horizontal Ruled Tabs for Form CFL-01 */
+      .cfl-tabs {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+
+      .cfl-tab {
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 0.4rem;
+        padding: 0.9rem 1rem;
+        border-bottom: none;
+        border-right: 1px solid var(--rule);
+      }
+
+      .cfl-tab:nth-child(2n) {
+        border-right: 1px solid var(--rule);
+      }
+
+      .cfl-tab:last-child {
+        grid-column: auto;
+        border-right: none;
+      }
+
+      .cfl-tab[aria-selected="true"] {
+        box-shadow: inset 0 3px 0 0 var(--blue);
+      }
+
+      /* 2-Column Ruled Practice Ledger */
+      .practice-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .practice-entry {
+        padding: 2rem 2rem 2rem 0;
+        border-right: 1px solid var(--rule);
+      }
+
+      .practice-entry.is-right-col {
+        padding: 2rem 0 2rem 2rem;
+        border-right: none;
+      }
+
+      /* Practice Approach 7/5 Asymmetric Split */
+      .approach-grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 3rem;
+      }
+
+      .approach-left {
+        grid-column: 1 / span 7;
+      }
+
+      .approach-right {
+        grid-column: 8 / span 5;
+      }
+
+      /* Contact 5/7 Asymmetric Split */
+      .contact-grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 3rem;
+      }
+
+      .contact-left {
+        grid-column: 1 / span 5;
+      }
+
+      .contact-right {
+        grid-column: 6 / span 7;
+      }
+
+      /* Footer Columns */
+      .footer-top {
+        grid-template-columns: 5.5fr 2.75fr 3.75fr;
+        gap: 2.5rem;
+      }
+
+      .footer-bottom {
+        grid-template-columns: 2fr 1fr;
+        gap: 2rem;
+        align-items: baseline;
+      }
+
+      .footer-copy-right {
+        text-align: right;
+      }
+    }
+
+    /* ==========================================================================
+       15. DEDICATED A4 PRINT STYLESHEET — PRINTS ONLY FORM CFL-01 CLEANLY
+       ========================================================================== */
+    @page {
+      size: A4 portrait;
+      margin: 14mm 15mm;
+    }
+
+    /* ==========================================================================
+       [DEMO LAYER 1/4] — PREVIEW WATERMARK (SCREEN)
+       --------------------------------------------------------------------------
+       This page is a design demonstration prepared for Cantwell Family Lawyers.
+       It is not a live site. To publish a production build, search for
+       "[DEMO LAYER" and remove all four blocks, then drop the robots meta tag
+       and the "[DEMO]" title prefix.
+       ========================================================================== */
+    .demo-banner {
+      background-color: var(--blue);
+      color: #FFFFFF;
+      border-bottom: 1px solid var(--ink);
+    }
+
+    .demo-banner-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem 0.9rem;
+      padding: 0.5rem var(--gutter);
+      font-size: 0.8125rem;
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    .demo-banner-tag {
+      display: inline-block;
+      padding: 0.1rem 0.5rem 0.15rem;
+      border: 1px solid #FFFFFF;
+      border-radius: var(--radius);
+      color: #FFFFFF;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .demo-banner-text {
+      font-weight: 500;
+    }
+
+    .demo-banner-sub {
+      font-weight: 400;
+      opacity: 0.85;
+    }
+
+    .demo-watermark {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      pointer-events: none;
+      background-repeat: repeat;
+      background-position: 50% 50%;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='260'%3E%3Cg transform='rotate(-28 200 130)' fill='rgba(17,19,21,0.055)' font-family='Helvetica,Arial,sans-serif' text-anchor='middle'%3E%3Ctext x='200' y='122' font-size='30' font-weight='700' letter-spacing='6'%3EDEMO%3C/text%3E%3Ctext x='200' y='146' font-size='10.5' letter-spacing='2.4'%3EDESIGN PREVIEW%3C/text%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .demo-footer-notice {
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--rule);
+      font-size: 0.8125rem;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+    }
+
+    .demo-footer-notice strong {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .demo-print-specimen {
+      display: none;
+    }
+
+    @media print {
+      html,
+      body {
+        background: #FFFFFF !important;
+        color: #111315 !important;
+        font-size: 9.75pt;
+        line-height: 1.4;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .skip-link,
+      .utility-bar,
+      .site-header,
+      .hero-section,
+      #services,
+      #approach,
+      #contact,
+      .site-footer,
+      .no-print {
+        display: none !important;
+      }
+
+      #preparation-form {
+        padding: 0 !important;
+        margin: 0 !important;
+        border: none !important;
+      }
+
+      #preparation-form .container {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      .form-cfl-sheet {
+        background: #FFFFFF !important;
+        border: 1pt solid #111315 !important;
+        border-top: 2.5pt solid #111315 !important;
+      }
+
+      .print-only-header {
+        display: flex !important;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10pt 14pt;
+        border-bottom: 1pt solid #111315;
+        background: #FFFFFF !important;
+      }
+
+      .print-header-meta {
+        text-align: right;
+        font-size: 8.5pt;
+        color: #4A525D;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .cfl-masthead,
+      .cfl-part-bar {
+        padding: 7pt 14pt !important;
+      }
+
+      .cfl-tabs {
+        grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+      }
+
+      .cfl-tab {
+        min-height: auto !important;
+        padding: 6pt 7pt !important;
+        font-size: 8.5pt !important;
+        border-bottom: none !important;
+        border-right: 0.75pt solid #D5DCE4 !important;
+      }
+
+      .cfl-tab:last-child {
+        border-right: none !important;
+      }
+
+      .cfl-rows {
+        background: #FFFFFF !important;
+      }
+
+      .cfl-row-num {
+        padding: 7pt 0 7pt 12pt !important;
+      }
+
+      .cfl-check-cell {
+        min-height: auto !important;
+        padding-top: 7.5pt !important;
+      }
+
+      .cfl-row-label {
+        padding: 6.5pt 12pt 6.5pt 4pt !important;
+      }
+
+      .cfl-note-section {
+        padding: 9pt 14pt !important;
+      }
+
+      .print-only-footer {
+        display: block !important;
+        padding: 9pt 14pt;
+        border-top: 1pt solid #111315;
+        font-size: 8.5pt;
+        color: #111315;
+      }
+
+      .print-sign-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 16pt;
+        margin-bottom: 6pt;
+      }
+
+      .print-office-line {
+        font-size: 8pt;
+        color: #4A525D;
+      }
+    }
+    /* ==========================================================================
+       [DEMO LAYER 2/4] — PREVIEW WATERMARK (PRINT)
+       The print stylesheet isolates Form CFL-01, so a printed or PDF'd sheet is
+       the most convincing "official" artifact this preview can produce. The
+       banner is flattened for paper and a specimen strip is forced onto the
+       sheet itself, where cropping cannot remove it.
+       ========================================================================== */
+    @media print {
+      .demo-banner {
+        display: block !important;
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        border: none !important;
+        border-bottom: 1pt solid #000000 !important;
+      }
+
+      .demo-banner-inner {
+        padding: 4pt 0 !important;
+        font-size: 9pt !important;
+      }
+
+      .demo-banner-tag {
+        border-color: #000000 !important;
+        color: #000000 !important;
+      }
+
+      .demo-watermark {
+        display: block !important;
+      }
+
+      .demo-print-specimen {
+        display: block !important;
+        padding: 4pt 8pt !important;
+        border-bottom: 1pt solid #000000 !important;
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        font-family: var(--font-sans) !important;
+        font-size: 8pt !important;
+        font-weight: 600 !important;
+        letter-spacing: 0.08em !important;
+        text-align: center !important;
+        text-transform: uppercase !important;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <!-- Skip link for keyboard and assistive technology users -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- ======================================================================
+       [DEMO LAYER 3/4] — PREVIEW BANNER & WATERMARK
+       This page is a design demonstration prepared for Cantwell Family Lawyers
+       and is not a live site. Delete this block (and the other "[DEMO LAYER"
+       blocks) for production.
+       ====================================================================== -->
+  <div class="demo-banner" role="region" aria-label="Demo preview notice">
+    <div class="demo-banner-inner">
+      <span class="demo-banner-tag">Demo</span>
+      <span class="demo-banner-text">Design preview prepared for Cantwell Family Lawyers &mdash; not a live website.</span>
+      <span class="demo-banner-sub">Uses publicly listed information from the practice's current website.</span>
+    </div>
+  </div>
+  <div class="demo-watermark" aria-hidden="true"></div>
+
+  <!-- ======================================================================
+       1. TOP UTILITY BAR (LOCATION, PHONE, HOURS, LOGO INSERT & QUICK EXIT)
+       ====================================================================== -->
+  <div class="utility-bar no-print">
+    <div class="container">
+      <div class="utility-inner">
+        <div class="utility-left">
+          <span class="utility-firm">Cantwell Family Lawyers</span>
+          <span class="utility-sep" aria-hidden="true">&middot;</span>
+          <span>North Melbourne, Victoria</span>
+          <span class="utility-sep" aria-hidden="true">&middot;</span>
+          <span>By appointment</span>
+          <label class="logo-swap-trigger focus-target" title="Preview your exact logo PNG file in the header and footer">
+            Insert exact logo image
+            <input type="file" accept="image/*" id="custom-logo-input" class="sr-only">
+          </label>
+          <button type="button" id="btn-reset-logo" class="logo-reset-btn">Reset vector SVG</button>
+        </div>
+
+        <div class="utility-right">
+          <a href="tel:+61383792555" class="utility-phone">(03) 8379 2555</a>
+          <span class="utility-sep" aria-hidden="true">&middot;</span>
+          <span class="tabular">Mon&ndash;Fri, 9:00 am &ndash; 5:00 pm</span>
+          <button
+            type="button"
+            id="btn-quick-exit"
+            class="quick-exit-btn"
+            title="Immediately leave this site and open the Bureau of Meteorology weather page (Keyboard shortcut: Esc)"
+          >
+            Quick Exit (Esc)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       2. STICKY HEADER WITH ORIGINAL CANTWELL FAMILY LAWYERS SVG LOGO
+       ====================================================================== -->
+  <header class="site-header no-print">
+    <div class="container">
+      <div class="header-inner">
+        <a href="#top" id="header-brand-link" class="brand-link" aria-label="Cantwell Family Lawyers — Return to top">
+          <!-- Faithful vector lockup of the original black-and-blue Cantwell Family Lawyers logo -->
+          <svg
+            class="brand-svg"
+            viewBox="0 0 306 66"
+            xmlns="http://www.w3.org/2000/svg"
+            role="img"
+            aria-labelledby="cfl-header-logo-title"
+          >
+            <title id="cfl-header-logo-title">Cantwell Family Lawyers</title>
+            <!-- Original geometric circular blue/black mark with angled C-ring & bottom triangular cutout -->
+            <g id="cfl-emblem-header">
+              <circle cx="31" cy="33" r="27" fill="#1569B2" stroke="#111315" stroke-width="1.6" />
+              <!-- Upward negative triangular wedge cutout at bottom-center -->
+              <polygon points="31,30 13,54.5 49,54.5" fill="#FFFFFF" />
+              <!-- Signature thin black geometric C-cutout framing strokes -->
+              <path d="M14.5,51.5 L31,30 L42.5,11.5 L46.2,14.2" fill="none" stroke="#111315" stroke-width="1.5" stroke-linejoin="miter" />
+              <path d="M14.5,51.5 A26.5,26.5 0 0,0 48.2,50.8 L44.8,47.2" fill="none" stroke="#111315" stroke-width="1.5" stroke-linejoin="miter" />
+            </g>
+            <!-- Bold black uppercase CANTWELL paired with tracked brand-blue FAMILY LAWYERS -->
+            <text
+              x="73"
+              y="35"
+              font-family="'IBM Plex Sans', Helvetica, Arial, sans-serif"
+              font-weight="700"
+              font-size="29.5"
+              letter-spacing="0.11em"
+              fill="#111315"
+            >CANTWELL</text>
+            <text
+              x="74.5"
+              y="54.5"
+              font-family="'IBM Plex Sans', Helvetica, Arial, sans-serif"
+              font-weight="600"
+              font-size="11.5"
+              letter-spacing="0.33em"
+              fill="#1569B2"
+            >FAMILY LAWYERS</text>
+          </svg>
+          <img id="header-custom-logo" class="brand-custom-img" src="" alt="Cantwell Family Lawyers">
+        </a>
+
+        <nav class="desktop-nav" aria-label="Primary navigation">
+          <ul class="nav-list">
+            <li><a href="#services" class="nav-link">Services</a></li>
+            <li><a href="#preparation-form" class="nav-link">Preparation Form</a></li>
+            <li><a href="#approach" class="nav-link">Approach</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+          </ul>
+          <a href="#contact" class="btn btn-black header-cta">Book consultation</a>
+        </nav>
+
+        <button
+          type="button"
+          id="menu-toggle"
+          class="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          Menu
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation">
+      <div class="container">
+        <ul class="mobile-nav-list">
+          <li>
+            <a href="#services" class="mobile-nav-link">
+              <span>Services</span>
+              <span class="mobile-nav-idx">01</span>
+            </a>
+          </li>
+          <li>
+            <a href="#preparation-form" class="mobile-nav-link">
+              <span>Preparation Form (CFL-01)</span>
+              <span class="mobile-nav-idx">02</span>
+            </a>
+          </li>
+          <li>
+            <a href="#approach" class="mobile-nav-link">
+              <span>Approach</span>
+              <span class="mobile-nav-idx">03</span>
+            </a>
+          </li>
+          <li>
+            <a href="#contact" class="mobile-nav-link">
+              <span>Contact</span>
+              <span class="mobile-nav-idx">04</span>
+            </a>
+          </li>
+          <li>
+            <a href="#contact" class="btn btn-black" style="width: 100%;">Book consultation</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+
+    <!-- ====================================================================
+         3. EDITORIAL HERO (ASYMMETRIC 12-COL GRID ON CRISP WHITE)
+         ==================================================================== -->
+    <section class="hero-section" aria-labelledby="hero-heading">
+      <div class="container">
+        <div class="hero-grid">
+
+          <!-- Left Column (7 cols) -->
+          <div class="hero-left">
+            <span class="kicker">Melbourne Family Law Practice</span>
+
+            <h1 id="hero-heading" class="hero-title">
+              Family law advice for separation, children, and property in Melbourne.
+            </h1>
+
+            <p class="hero-lead">
+              Cantwell Family Lawyers practises exclusively in family and relationship law from North Melbourne. Led by Melissa Cantwell, an Accredited Specialist in Family Law, we advise on parenting arrangements, property settlements, divorce, de facto relationships, binding financial agreements, and negotiated resolutions.
+            </p>
+
+            <!-- Ruled 2-Column Direct-Contact Strip -->
+            <div class="hero-contact-grid" aria-label="Direct office details">
+              <div class="hero-contact-cell">
+                <span class="hero-cell-label">Office location</span>
+                <div class="hero-cell-value">Suite 4, 79 Chetwynd Street, North Melbourne VIC 3051</div>
+              </div>
+              <div class="hero-contact-cell">
+                <span class="hero-cell-label">Telephone</span>
+                <div class="hero-cell-value tabular">
+                  <a href="tel:+61383792555" class="hero-cell-link">(03) 8379 2555</a>
+                </div>
+              </div>
+              <div class="hero-contact-cell">
+                <span class="hero-cell-label">Email</span>
+                <div class="hero-cell-value">
+                  <a href="mailto:info@cantwellfamilylawyers.com.au" class="hero-cell-link">info@cantwellfamilylawyers.com.au</a>
+                </div>
+              </div>
+              <div class="hero-contact-cell">
+                <span class="hero-cell-label">Hours</span>
+                <div class="hero-cell-value tabular">Mon&ndash;Fri, 9:00 am &ndash; 5:00 pm (after-hours by arrangement)</div>
+              </div>
+            </div>
+
+            <div class="hero-actions">
+              <a href="#contact" class="btn btn-blue">Request a confidential consultation</a>
+              <a href="#preparation-form" class="btn btn-outline">Open consultation checklist (Form CFL-01)</a>
+            </div>
+          </div>
+
+          <!-- Right Column (5 cols): Fig. 01 Monochrome Melbourne Photo Mount -->
+          <div class="hero-right">
+            <figure class="photo-figure" id="figure-fig-01">
+              <div class="photo-stage ratio-4-3" id="stage-fig-01">
+                <span class="crop-mark crop-tl" aria-hidden="true"></span>
+                <span class="crop-mark crop-tr" aria-hidden="true"></span>
+                <span class="crop-mark crop-bl" aria-hidden="true"></span>
+                <span class="crop-mark crop-br" aria-hidden="true"></span>
+
+                <!-- Clean monochrome architectural linework of Melbourne CBD & Yarra River (zero gradients) -->
+                <svg
+                  class="melbourne-linework"
+                  viewBox="0 0 640 480"
+                  xmlns="http://www.w3.org/2000/svg"
+                  role="img"
+                  aria-label="Monochrome architectural line drawing of Melbourne CBD and Yarra River bridge"
+                >
+                  <rect width="640" height="480" fill="#F4F6F9" />
+                  <!-- Architectural coordinate grid lines -->
+                  <line x1="0" y1="316" x2="640" y2="316" stroke="#111315" stroke-width="1.4" />
+                  <line x1="0" y1="358" x2="640" y2="358" stroke="#111315" stroke-width="1.2" />
+                  <!-- Distant skyline outlines -->
+                  <g fill="#FFFFFF" stroke="#111315" stroke-width="1.2">
+                    <!-- St Paul's / Spire left -->
+                    <polygon points="58,316 74,178 90,316" />
+                    <rect x="44" y="252" width="60" height="64" />
+                    <!-- Flinders dome silhouette -->
+                    <path d="M56,252 A18,18 0 0,1 92,252" />
+                    <!-- West tower -->
+                    <rect x="132" y="114" width="66" height="202" />
+                    <!-- Central tall tower -->
+                    <rect x="228" y="82" width="76" height="234" />
+                    <line x1="266" y1="54" x2="266" y2="82" stroke="#111315" stroke-width="1.2" />
+                    <!-- Mid stepped building -->
+                    <rect x="318" y="148" width="58" height="168" />
+                    <rect x="330" y="132" width="34" height="16" />
+                    <!-- East tower -->
+                    <rect x="394" y="170" width="68" height="146" />
+                    <!-- Flagstaff / William St legal precinct block -->
+                    <rect x="480" y="204" width="74" height="112" />
+                    <rect x="568" y="232" width="44" height="84" />
+                  </g>
+                  <!-- Subtle structural window mullions -->
+                  <g stroke="#4A525D" stroke-width="0.75">
+                    <line x1="148" y1="126" x2="148" y2="316" />
+                    <line x1="165" y1="126" x2="165" y2="316" />
+                    <line x1="182" y1="126" x2="182" y2="316" />
+                    <line x1="246" y1="94" x2="246" y2="316" />
+                    <line x1="266" y1="94" x2="266" y2="316" />
+                    <line x1="286" y1="94" x2="286" y2="316" />
+                    <line x1="228" y1="138" x2="304" y2="138" />
+                    <line x1="228" y1="194" x2="304" y2="194" />
+                    <line x1="228" y1="250" x2="304" y2="250" />
+                    <line x1="414" y1="184" x2="414" y2="316" />
+                    <line x1="442" y1="184" x2="442" y2="316" />
+                    <line x1="498" y1="220" x2="498" y2="316" />
+                    <line x1="518" y1="220" x2="518" y2="316" />
+                    <line x1="538" y1="220" x2="538" y2="316" />
+                  </g>
+                  <!-- Princes Bridge arches across Yarra River -->
+                  <g fill="none" stroke="#111315" stroke-width="1.4">
+                    <path d="M18,358 A76,34 0 0,1 170,358" />
+                    <path d="M196,358 A76,34 0 0,1 348,358" />
+                    <path d="M374,358 A76,34 0 0,1 526,358" />
+                    <path d="M552,358 A50,26 0 0,1 638,358" />
+                    <!-- Bridge piers -->
+                    <rect x="170" y="316" width="26" height="42" fill="#FFFFFF" />
+                    <rect x="348" y="316" width="26" height="42" fill="#FFFFFF" />
+                    <rect x="526" y="316" width="26" height="42" fill="#FFFFFF" />
+                  </g>
+                  <!-- Horizontal Yarra River water lines -->
+                  <g stroke="#4A525D" stroke-width="0.8">
+                    <line x1="36" y1="382" x2="210" y2="382" />
+                    <line x1="252" y1="388" x2="468" y2="388" />
+                    <line x1="94" y1="404" x2="340" y2="404" />
+                    <line x1="392" y1="414" x2="602" y2="414" />
+                    <line x1="142" y1="432" x2="424" y2="432" />
+                  </g>
+                  <!-- Technical architectural plate stamp -->
+                  <text x="24" y="42" font-family="'IBM Plex Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" letter-spacing="0.14em" fill="#0E4F8A">MELBOURNE CBD &middot; LEGAL PRECINCT</text>
+                  <line x1="24" y1="52" x2="96" y2="52" stroke="#1569B2" stroke-width="1.2" />
+                </svg>
+
+                <img id="img-fig-01" class="photo-img" src="" alt="Black-and-white photograph of Melbourne, Victoria">
+
+                <div class="fig01-load-bar">
+                  <label class="photo-upload-btn focus-target">
+                    Load B&amp;W photo
+                    <input type="file" accept="image/*" class="sr-only photo-input" data-mount="fig-01">
+                  </label>
+                </div>
+
+                <label class="photo-replace-btn focus-target">
+                  Replace
+                  <input type="file" accept="image/*" class="sr-only photo-input" data-mount="fig-01">
+                </label>
+              </div>
+
+              <figcaption class="photo-caption">
+                <span><strong>Fig. 01</strong> &mdash; Melbourne, Victoria</span>
+                <button type="button" class="photo-remove-btn" data-remove="fig-01">Remove</button>
+              </figcaption>
+            </figure>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         4. HERO FEATURE — FORM CFL-01 (INITIAL CONSULTATION CHECKLIST)
+         ==================================================================== -->
+    <section id="preparation-form" class="editorial-section" aria-labelledby="cfl-section-heading">
+      <div class="container">
+
+        <div class="section-head no-print">
+          <div class="section-head-left">
+            <span class="kicker">01 / Initial Consultation Preparation</span>
+            <h2 id="cfl-section-heading">What to gather before your first appointment.</h2>
+          </div>
+          <div class="section-head-right">
+            <p class="section-head-copy">
+              You do not need every document to obtain initial advice, though having key dates and summaries helps us assess your options accurately. Select a matter below to prepare, print onto A4 paper, or attach to your enquiry.
+            </p>
+          </div>
+        </div>
+
+        <!-- Physical Legal Intake Document: Form CFL-01 -->
+        <div id="form-cfl-01" class="form-cfl-sheet" role="region" aria-label="Form CFL-01 Initial Family Law Consultation Checklist">
+          <!-- [DEMO LAYER] Printed specimen strip. Hidden on screen; forced on
+               by the print block so a printed or PDF'd sheet is never mistaken
+               for a genuine Cantwell Family Lawyers form. -->
+          <div class="demo-print-specimen" aria-hidden="true">
+            Specimen only &mdash; not a valid Cantwell Family Lawyers form &middot; design demonstration
+          </div>
+
+          <!-- Print-Only Official Letterhead -->
+          <div class="print-only-header">
+            <svg viewBox="0 0 306 66" width="186" height="40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="31" cy="33" r="27" fill="#1569B2" stroke="#111315" stroke-width="1.6" />
+              <polygon points="31,30 13,54.5 49,54.5" fill="#FFFFFF" />
+              <path d="M14.5,51.5 L31,30 L42.5,11.5 L46.2,14.2" fill="none" stroke="#111315" stroke-width="1.5" />
+              <path d="M14.5,51.5 A26.5,26.5 0 0,0 48.2,50.8 L44.8,47.2" fill="none" stroke="#111315" stroke-width="1.5" />
+              <text x="73" y="35" font-family="'IBM Plex Sans', Helvetica, Arial, sans-serif" font-weight="700" font-size="29.5" letter-spacing="0.11em" fill="#111315">CANTWELL</text>
+              <text x="74.5" y="54.5" font-family="'IBM Plex Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="11.5" letter-spacing="0.33em" fill="#1569B2">FAMILY LAWYERS</text>
+            </svg>
+            <div class="print-header-meta">
+              <div>Suite 4, 79 Chetwynd Street, North Melbourne VIC 3051</div>
+              <div id="print-date-line">Tel (03) 8379 2555 &middot; info@cantwellfamilylawyers.com.au</div>
+            </div>
+          </div>
+
+          <!-- Form Masthead -->
+          <div class="cfl-masthead">
+            <div class="cfl-code-line">
+              <span class="cfl-stamp">FORM CFL-01</span>
+              <span class="cfl-meta-title">INITIAL CONSULTATION PREPARATION &middot; CONFIDENTIAL</span>
+            </div>
+            <div id="cfl-counter" class="cfl-counter" role="status" aria-live="polite">
+              0 of 5 items ready
+            </div>
+          </div>
+          <div class="cfl-progress-bar" aria-hidden="true">
+            <div id="cfl-progress-fill" class="cfl-progress-fill"></div>
+          </div>
+
+          <!-- Part A: Matter Category Tabs -->
+          <div class="cfl-part">
+            <div class="cfl-part-bar">
+              <span class="cfl-part-heading">Part A &mdash; Matter Category</span>
+              <span class="cfl-part-sub">Select one category to load preparation items and statutory time limits</span>
+            </div>
+
+            <div class="cfl-tabs" role="tablist" aria-label="Family law consultation categories">
+              <button type="button" class="cfl-tab" role="tab" id="tab-separation" aria-selected="true" aria-controls="cfl-checklist-panel" data-category="separation">
+                <span class="cfl-tab-num">01</span>
+                <span>Separation &amp; Divorce</span>
+              </button>
+              <button type="button" class="cfl-tab" role="tab" id="tab-property" aria-selected="false" aria-controls="cfl-checklist-panel" data-category="property">
+                <span class="cfl-tab-num">02</span>
+                <span>Property &amp; Financial</span>
+              </button>
+              <button type="button" class="cfl-tab" role="tab" id="tab-parenting" aria-selected="false" aria-controls="cfl-checklist-panel" data-category="parenting">
+                <span class="cfl-tab-num">03</span>
+                <span>Parenting &amp; Children</span>
+              </button>
+              <button type="button" class="cfl-tab" role="tab" id="tab-agreements" aria-selected="false" aria-controls="cfl-checklist-panel" data-category="agreements">
+                <span class="cfl-tab-num">04</span>
+                <span>Financial Agreements</span>
+              </button>
+              <button type="button" class="cfl-tab" role="tab" id="tab-mediation" aria-selected="false" aria-controls="cfl-checklist-panel" data-category="mediation">
+                <span class="cfl-tab-num">05</span>
+                <span>Mediation &amp; Safety</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Part B: Numbered Checklist Panel (01-05) -->
+          <div id="cfl-checklist-panel" class="cfl-part" role="tabpanel" aria-labelledby="tab-separation">
+            <div class="cfl-part-bar">
+              <span id="cfl-part-b-title" class="cfl-part-heading">Part B &mdash; Separation &amp; Divorce Items</span>
+              <button type="button" id="btn-clear-cfl-ticks" class="cfl-reset-ticks is-hidden no-print">Clear ticks</button>
+            </div>
+
+            <div id="cfl-rows-container" class="cfl-rows" role="group" aria-label="Consultation checklist items">
+              <!-- Populated dynamically by JavaScript -->
+            </div>
+          </div>
+
+          <!-- Part C: Statutory Time Limit & Practice Note -->
+          <div class="cfl-part">
+            <div class="cfl-note-section" aria-live="polite">
+              <div class="cfl-statutory-box">
+                <div id="cfl-statutory-title" class="cfl-statutory-title">Statutory Time Limit &amp; Practice Note</div>
+                <p id="cfl-statutory-text" class="cfl-statutory-text"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Print-Only Client Signoff Footer -->
+          <div class="print-only-footer">
+            <div class="print-sign-row">
+              <span>Client name: _____________________________________</span>
+              <span>Appointment date &amp; time: ________________________</span>
+            </div>
+            <div class="print-office-line">
+              Cantwell Family Lawyers &middot; Suite 4, 79 Chetwynd Street, North Melbourne VIC 3051 &middot; (03) 8379 2555 &middot; Confidential
+            </div>
+          </div>
+
+          <!-- Document Footer Actions -->
+          <div class="cfl-footer no-print">
+            <span id="cfl-footer-status" class="cfl-footer-note" aria-live="polite">
+              Missing items do not prevent an initial consultation; note anything you cannot safely access.
+            </span>
+            <div class="cfl-footer-actions">
+              <button type="button" id="btn-print-cfl" class="btn btn-white">Print checklist (A4)</button>
+              <button type="button" id="btn-attach-cfl" class="btn btn-blue">Attach summary to enquiry</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         5. AREAS OF PRACTICE LEDGER (FILTERABLE 2-COLUMN RULED INDEX)
+         ==================================================================== -->
+    <section id="services" class="editorial-section" aria-labelledby="services-heading">
+      <div class="container">
+
+        <div class="section-head">
+          <div class="section-head-left">
+            <span class="kicker">02 / Areas of Practice</span>
+            <h2 id="services-heading">Family and relationship law services.</h2>
+          </div>
+          <div class="section-head-right">
+            <p class="section-head-copy">
+              Our lawyers work exclusively in family law under the Family Law Act 1975 (Cth). Filter by subject below or open the corresponding Form CFL-01 checklist.
+            </p>
+          </div>
+        </div>
+
+        <!-- Square Filter Bar -->
+        <div class="filter-strip">
+          <div class="filter-buttons" role="group" aria-label="Filter family law services">
+            <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All matters</button>
+            <button type="button" class="filter-btn" data-filter="children" aria-pressed="false">Children &amp; Parenting</button>
+            <button type="button" class="filter-btn" data-filter="property" aria-pressed="false">Property &amp; Finance</button>
+            <button type="button" class="filter-btn" data-filter="divorce" aria-pressed="false">Divorce &amp; Agreements</button>
+            <button type="button" class="filter-btn" data-filter="resolution" aria-pressed="false">Resolution &amp; Court</button>
+          </div>
+          <span id="services-count" class="filter-status" aria-live="polite">Showing 6 of 6 areas</span>
+        </div>
+
+        <!-- 6 Numbered Practice Entries in 2-Col Ruled Ledger -->
+        <div id="practice-grid" class="practice-grid">
+
+          <article class="practice-entry" data-groups="divorce">
+            <div class="practice-entry-head">
+              <span class="practice-num">01</span>
+              <div>
+                <h3>Separation &amp; Divorce</h3>
+                <span class="practice-tag">Divorce &amp; Agreements</span>
+                <p class="practice-desc">
+                  Clear advice on separating cleanly, establishing separation dates, and filing sole or joint divorce applications in the Federal Circuit and Family Court of Australia.
+                </p>
+                <ul class="practice-bullets">
+                  <li>Sole and joint Applications for Divorce (FCFCOA)</li>
+                  <li>Corroborating affidavits for separation under one roof</li>
+                  <li>Advice on post-divorce time limits for financial claims</li>
+                </ul>
+              </div>
+            </div>
+            <div class="practice-entry-foot">
+              <button type="button" class="practice-jump-btn" data-open-cfl="separation">Prepare with Form CFL-01 &rarr;</button>
+            </div>
+          </article>
+
+          <article class="practice-entry" data-groups="property">
+            <div class="practice-entry-head">
+              <span class="practice-num">02</span>
+              <div>
+                <h3>Property Settlements &amp; Superannuation Splitting</h3>
+                <span class="practice-tag">Property &amp; Finance</span>
+                <p class="practice-desc">
+                  Structured asset division covering real estate, family businesses, trusts, superannuation interests, and spousal maintenance across straightforward and complex financial pools.
+                </p>
+                <ul class="practice-bullets">
+                  <li>Valuation of real property, companies, and family trusts</li>
+                  <li>Superannuation splitting orders and trustee procedural fairness</li>
+                  <li>Formalising settlements by Consent Orders or Financial Agreements</li>
+                </ul>
+              </div>
+            </div>
+            <div class="practice-entry-foot">
+              <button type="button" class="practice-jump-btn" data-open-cfl="property">Prepare with Form CFL-01 &rarr;</button>
+            </div>
+          </article>
+
+          <article class="practice-entry" data-groups="children">
+            <div class="practice-entry-head">
+              <span class="practice-num">03</span>
+              <div>
+                <h3>Parenting Arrangements &amp; Consent Orders</h3>
+                <span class="practice-tag">Children &amp; Parenting</span>
+                <p class="practice-desc">
+                  Practical parenting plans and enforceable court orders centred on children's safety, stability, and long-term care arrangements.
+                </p>
+                <ul class="practice-bullets">
+                  <li>Living arrangements, shared care schedules, and school holidays</li>
+                  <li>Parental responsibility, relocation, and passport/travel orders</li>
+                  <li>Child support advice and Binding Child Support Agreements</li>
+                </ul>
+              </div>
+            </div>
+            <div class="practice-entry-foot">
+              <button type="button" class="practice-jump-btn" data-open-cfl="parenting">Prepare with Form CFL-01 &rarr;</button>
+            </div>
+          </article>
+
+          <article class="practice-entry" data-groups="divorce property">
+            <div class="practice-entry-head">
+              <span class="practice-num">04</span>
+              <div>
+                <h3>Binding Financial Agreements (Prenuptial &amp; Post-Separation)</h3>
+                <span class="practice-tag">Divorce &amp; Agreements &middot; Property &amp; Finance</span>
+                <p class="practice-desc">
+                  Carefully drafted agreements made before, during, or after a marriage or de facto relationship to record financial terms with certainty.
+                </p>
+                <ul class="practice-bullets">
+                  <li>Pre-nuptial and cohabitation agreements (s 90B / s 90UB)</li>
+                  <li>Agreements made during a relationship or after separation</li>
+                  <li>Independent legal advice and solicitor certificates under s 90G / s 90UJ</li>
+                </ul>
+              </div>
+            </div>
+            <div class="practice-entry-foot">
+              <button type="button" class="practice-jump-btn" data-open-cfl="agreements">Prepare with Form CFL-01 &rarr;</button>
+            </div>
+          </article>
+
+          <article class="practice-entry" data-groups="property divorce">
+            <div class="practice-entry-head">
+              <span class="practice-num">05</span>
+              <div>
+                <h3>De Facto &amp; Same-Sex Relationship Law</h3>
+                <span class="practice-tag">Property &amp; Finance &middot; Divorce &amp; Agreements</span>
+                <p class="practice-desc">
+                  Advice on jurisdiction, asset entitlements, and parenting rights for de facto and same-sex couples under the Family Law Act 1975.
+                </p>
+                <ul class="practice-bullets">
+                  <li>Establishing de facto threshold criteria and separation dates</li>
+                  <li>De facto property settlements and maintenance claims</li>
+                  <li>Managing the strict two-year post-separation filing period</li>
+                </ul>
+              </div>
+            </div>
+            <div class="practice-entry-foot">
+              <button type="button" class="practice-jump-btn" data-open-cfl="property">Prepare with Form CFL-01 &rarr;</button>
+            </div>
+          </article>
+
+          <article class="practice-entry" data-groups="resolution children">
+            <div class="practice-entry-head">
+              <span class="practice-num">06</span>
+              <div>
+                <h3>Mediation, Negotiation &amp; Family Violence Protections</h3>
+                <span class="practice-tag">Resolution &amp; Court &middot; Children &amp; Parenting</span>
+                <p class="practice-desc">
+                  Firm, measured representation in lawyer-assisted mediations, urgent court applications, and family violence intervention order proceedings where safety is at risk.
+                </p>
+                <ul class="practice-bullets">
+                  <li>Preparation and representation at private mediation and FDR</li>
+                  <li>Victorian Family Violence Intervention Order advice</li>
+                  <li>Representation in the Federal Circuit and Family Court of Australia</li>
+                </ul>
+              </div>
+            </div>
+            <div class="practice-entry-foot">
+              <button type="button" class="practice-jump-btn" data-open-cfl="mediation">Prepare with Form CFL-01 &rarr;</button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         6. PRACTICE APPROACH & COSTS TRANSPARENCY (ASYMMETRIC 12-COL)
+         ==================================================================== -->
+    <section id="approach" class="editorial-section" aria-labelledby="approach-heading">
+      <div class="container">
+
+        <div class="section-head">
+          <div class="section-head-left">
+            <span class="kicker">03 / Approach &amp; Costs</span>
+            <h2 id="approach-heading">Measured advice and transparent fees.</h2>
+          </div>
+          <div class="section-head-right">
+            <p class="section-head-copy">
+              Family law disputes are often stressful. Our role is to explain your legal position plainly, minimise unnecessary conflict where possible, and protect your position when firm action is required.
+            </p>
+          </div>
+        </div>
+
+        <div class="approach-grid">
+
+          <!-- Left Column (7 cols): Specialist Credentials + 3 Numbered Principles -->
+          <div class="approach-left">
+            <div class="approach-specialist-note">
+              <span class="approach-specialist-label">Accredited Family Law Practice</span>
+              <p class="approach-specialist-copy">
+                Principal Melissa Cantwell is a Law Institute of Victoria Accredited Specialist in Family Law. Our lawyers have practised exclusively in family law for many years across complex financial disputes, children's matters, marriage, and de facto relationships.
+              </p>
+            </div>
+
+            <div class="principles-list">
+              <div class="principle-row">
+                <span class="principle-num">01</span>
+                <div class="principle-body">
+                  <h3>Early resolution before litigation</h3>
+                  <p>
+                    Where it is safe and commercially viable, we focus on practical negotiation, lawyer-assisted mediation, and Consent Orders. Resolving matters out of court reduces delay, preserves family resources, and keeps decisions in your hands rather than a judge's.
+                  </p>
+                </div>
+              </div>
+
+              <div class="principle-row">
+                <span class="principle-num">02</span>
+                <div class="principle-body">
+                  <h3>Clear written cost disclosure</h3>
+                  <p>
+                    Before substantive work begins, we provide a structured written costs agreement and fee estimate in accordance with the Victorian Legal Profession Uniform Law. You receive clear updates before each new stage of negotiation or court preparation.
+                  </p>
+                </div>
+              </div>
+
+              <div class="principle-row">
+                <span class="principle-num">03</span>
+                <div class="principle-body">
+                  <h3>Direct solicitor handling</h3>
+                  <p>
+                    You receive consistent advice from an experienced family lawyer who knows the detail of your file, your family circumstances, and your financial documents from the initial discussion through to final orders.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column (5 cols): Stacked Fig. 02 Portrait & Fig. 03 Office Mounts -->
+          <div class="approach-right">
+            <div class="approach-photos-stack">
+
+              <!-- Fig. 02: Principal / Team B&W Portrait Mount (3:4) -->
+              <figure class="photo-figure" id="figure-fig-02">
+                <div class="photo-stage ratio-3-4" id="stage-fig-02">
+                  <span class="crop-mark crop-tl" aria-hidden="true"></span>
+                  <span class="crop-mark crop-tr" aria-hidden="true"></span>
+                  <span class="crop-mark crop-bl" aria-hidden="true"></span>
+                  <span class="crop-mark crop-br" aria-hidden="true"></span>
+
+                  <img id="img-fig-02" class="photo-img" src="" alt="Black-and-white portrait of Melissa Cantwell, Principal Solicitor">
+
+                  <div class="photo-empty-box">
+                    <span class="photo-plate-id">Fig. 02 &middot; 3:4 Portrait</span>
+                    <div class="photo-plate-divider" aria-hidden="true"></div>
+                    <p class="photo-plate-heading">Melissa Cantwell &mdash; Principal</p>
+                    <p class="photo-plate-copy">
+                      Insert the principal or team portrait here. Uploaded images display in black-and-white monochrome.
+                    </p>
+                    <label class="photo-upload-btn focus-target">
+                      Load photo
+                      <input type="file" accept="image/*" class="sr-only photo-input" data-mount="fig-02">
+                    </label>
+                  </div>
+
+                  <label class="photo-replace-btn focus-target">
+                    Replace
+                    <input type="file" accept="image/*" class="sr-only photo-input" data-mount="fig-02">
+                  </label>
+                </div>
+
+                <figcaption class="photo-caption">
+                  <span><strong>Fig. 02</strong> &mdash; Melissa Cantwell, Accredited Specialist in Family Law</span>
+                  <button type="button" class="photo-remove-btn" data-remove="fig-02">Remove</button>
+                </figcaption>
+              </figure>
+
+              <!-- Fig. 03: Office / Meeting Room B&W Photo Mount (16:10) -->
+              <figure class="photo-figure" id="figure-fig-03">
+                <div class="photo-stage ratio-16-10" id="stage-fig-03">
+                  <span class="crop-mark crop-tl" aria-hidden="true"></span>
+                  <span class="crop-mark crop-tr" aria-hidden="true"></span>
+                  <span class="crop-mark crop-bl" aria-hidden="true"></span>
+                  <span class="crop-mark crop-br" aria-hidden="true"></span>
+
+                  <img id="img-fig-03" class="photo-img" src="" alt="Black-and-white photograph of Cantwell Family Lawyers North Melbourne office">
+
+                  <div class="photo-empty-box">
+                    <span class="photo-plate-id">Fig. 03 &middot; 16:10 Landscape</span>
+                    <div class="photo-plate-divider" aria-hidden="true"></div>
+                    <p class="photo-plate-heading">North Melbourne Office</p>
+                    <p class="photo-plate-copy">
+                      Insert a consultation room or Chetwynd Street office photograph to preview in monochrome.
+                    </p>
+                    <label class="photo-upload-btn focus-target">
+                      Load photo
+                      <input type="file" accept="image/*" class="sr-only photo-input" data-mount="fig-03">
+                    </label>
+                  </div>
+
+                  <label class="photo-replace-btn focus-target">
+                    Replace
+                    <input type="file" accept="image/*" class="sr-only photo-input" data-mount="fig-03">
+                  </label>
+                </div>
+
+                <figcaption class="photo-caption">
+                  <span><strong>Fig. 03</strong> &mdash; Suite 4, 79 Chetwynd Street, North Melbourne</span>
+                  <button type="button" class="photo-remove-btn" data-remove="fig-03">Remove</button>
+                </figcaption>
+              </figure>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         7. CONFIDENTIAL CONSULTATION & OFFICE CONTACT
+         ==================================================================== -->
+    <section id="contact" class="editorial-section" aria-labelledby="contact-heading">
+      <div class="container">
+
+        <div class="section-head">
+          <div class="section-head-left">
+            <span class="kicker">04 / Contact &amp; Appointments</span>
+            <h2 id="contact-heading">Arrange a confidential discussion.</h2>
+          </div>
+          <div class="section-head-right">
+            <p class="section-head-copy">
+              Call our North Melbourne office to speak with our team about booking an initial appointment, or submit an enquiry below. After-hours appointments can be arranged if required.
+            </p>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+
+          <!-- Left Column (5 cols): Direct Office Ledger + Safe Contact Note -->
+          <div class="contact-left">
+            <h3 class="office-ledger-heading">North Melbourne office</h3>
+
+            <div class="office-ledger">
+              <div class="ledger-row">
+                <div class="ledger-main">
+                  <span class="ledger-label">Address</span>
+                  <div class="ledger-val" id="copy-address">Suite 4, 79 Chetwynd Street, North Melbourne VIC 3051</div>
+                  <span class="ledger-sub">Close to Flagstaff Gardens and Flagstaff Station; street parking available on Chetwynd Street.</span>
+                </div>
+                <button type="button" class="copy-btn" data-copy-target="copy-address" aria-label="Copy office address">Copy</button>
+              </div>
+
+              <div class="ledger-row">
+                <div class="ledger-main">
+                  <span class="ledger-label">Telephone</span>
+                  <div class="ledger-val tabular">
+                    <a href="tel:+61383792555" id="copy-phone" class="text-link">(03) 8379 2555</a>
+                  </div>
+                  <span class="ledger-sub tabular">International: +61 3 8379 2555</span>
+                </div>
+                <button type="button" class="copy-btn" data-copy-target="copy-phone" aria-label="Copy telephone number">Copy</button>
+              </div>
+
+              <div class="ledger-row">
+                <div class="ledger-main">
+                  <span class="ledger-label">Email</span>
+                  <div class="ledger-val">
+                    <a href="mailto:info@cantwellfamilylawyers.com.au" id="copy-email" class="text-link">info@cantwellfamilylawyers.com.au</a>
+                  </div>
+                </div>
+                <button type="button" class="copy-btn" data-copy-target="copy-email" aria-label="Copy email address">Copy</button>
+              </div>
+
+              <div class="ledger-row">
+                <div class="ledger-main">
+                  <span class="ledger-label">Hours</span>
+                  <div class="ledger-val tabular">Monday to Friday, 9:00 am &ndash; 5:00 pm</div>
+                  <span class="ledger-sub">After-hours appointments arranged on request.</span>
+                </div>
+              </div>
+
+              <div class="ledger-row">
+                <div class="ledger-main">
+                  <span class="ledger-label">Court proximity</span>
+                  <div class="ledger-val">Federal Circuit and Family Court of Australia (Melbourne Registry)</div>
+                  <span class="ledger-sub">Located a short walk from the Commonwealth Law Courts on William Street.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="safe-contact-box">
+              <div class="safe-contact-title">Safe Contact Note</div>
+              <p class="safe-contact-copy">
+                If you are concerned about privacy on a shared phone or email account, please provide a safe phone number, a private email address, and safe hours for callbacks. If you are in immediate danger, call Victoria Police on <strong>000</strong> or 1800RESPECT on <strong>1800 737 732</strong>.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Column (7 cols): Confidential Enquiry Form -->
+          <div class="contact-right">
+            <div class="enquiry-sheet">
+              <div class="enquiry-head">
+                <h3>Confidential legal enquiry</h3>
+                <span class="enquiry-req-hint">Required fields marked <span class="req-mark">*</span></span>
+              </div>
+
+              <div id="attached-notice" class="attached-notice" role="status" aria-live="polite">
+                <span>Form CFL-01 checklist summary has been attached to your overview below.</span>
+                <button type="button" id="btn-clear-attached" class="attached-clear-btn">Dismiss</button>
+              </div>
+
+              <form id="enquiry-form" novalidate>
+                <div class="enquiry-stack">
+
+                  <div class="field-group">
+                    <label for="enq-name" class="field-label">Full name <span class="req-mark" aria-hidden="true">*</span></label>
+                    <input type="text" id="enq-name" name="fullName" class="field-input" autocomplete="name" required aria-describedby="err-name">
+                    <span id="err-name" class="field-error" role="alert"></span>
+                  </div>
+
+                  <div class="field-row-two">
+                    <div class="field-group">
+                      <label for="enq-phone" class="field-label">Safe phone number</label>
+                      <input type="tel" id="enq-phone" name="phone" class="field-input tabular" autocomplete="tel" placeholder="e.g. 0400 000 000" aria-describedby="err-phone">
+                      <span id="err-phone" class="field-error" role="alert"></span>
+                    </div>
+
+                    <div class="field-group">
+                      <label for="enq-email" class="field-label">Private email address <span class="req-mark" aria-hidden="true">*</span></label>
+                      <input type="email" id="enq-email" name="email" class="field-input" autocomplete="email" required aria-describedby="err-email">
+                      <span id="err-email" class="field-error" role="alert"></span>
+                    </div>
+                  </div>
+
+                  <fieldset style="border: 0; padding: 0;">
+                    <legend class="field-label" style="margin-bottom: 0.45rem;">Preferred callback window</legend>
+                    <div class="callback-options">
+                      <label class="callback-radio">
+                        <input type="radio" name="callbackWindow" value="Morning (9:00 am – 12:00 pm)" checked>
+                        <span>Morning</span>
+                      </label>
+                      <label class="callback-radio">
+                        <input type="radio" name="callbackWindow" value="Afternoon (12:00 pm – 5:00 pm)">
+                        <span>Afternoon</span>
+                      </label>
+                      <label class="callback-radio">
+                        <input type="radio" name="callbackWindow" value="Email only">
+                        <span>Email only</span>
+                      </label>
+                    </div>
+                  </fieldset>
+
+                  <div class="field-group">
+                    <label for="enq-category" class="field-label">Matter category <span class="req-mark" aria-hidden="true">*</span></label>
+                    <select id="enq-category" name="matterCategory" class="field-select" required aria-describedby="err-category">
+                      <option value="">Select a matter category</option>
+                      <option value="Separation & Divorce">Separation &amp; Divorce</option>
+                      <option value="Property & Financial">Property &amp; Financial</option>
+                      <option value="Parenting & Children">Parenting &amp; Children</option>
+                      <option value="Financial Agreements">Financial Agreements</option>
+                      <option value="Mediation & Safety">Mediation &amp; Safety</option>
+                      <option value="General Family Law Enquiry">General Family Law Enquiry</option>
+                    </select>
+                    <span id="err-category" class="field-error" role="alert"></span>
+                  </div>
+
+                  <div class="field-group">
+                    <label for="enq-overview" class="field-label">Brief overview / checklist summary <span class="req-mark" aria-hidden="true">*</span></label>
+                    <textarea
+                      id="enq-overview"
+                      name="overview"
+                      class="field-textarea"
+                      placeholder="Outline your situation, any upcoming court dates or time limits, and whether you require an after-hours appointment."
+                      required
+                      aria-describedby="err-overview"
+                    ></textarea>
+                    <span id="err-overview" class="field-error" role="alert"></span>
+                  </div>
+
+                  <div class="field-group">
+                    <label class="privacy-check-wrap">
+                      <input type="checkbox" id="enq-privacy" name="privacyAck" required aria-describedby="err-privacy">
+                      <span class="privacy-check-text">
+                        I understand that sending an enquiry does not establish a solicitor&ndash;client relationship until a conflict check is completed and written instructions are accepted, and I have not included sensitive financial credentials or identification numbers.
+                      </span>
+                    </label>
+                    <span id="err-privacy" class="field-error" role="alert"></span>
+                  </div>
+
+                  <div class="enquiry-actions">
+                    <button type="submit" class="btn btn-blue">Send confidential enquiry</button>
+                    <button type="button" id="btn-reset-enquiry" class="btn btn-outline">Clear form</button>
+                  </div>
+
+                </div>
+              </form>
+
+              <!-- Accessible Live Confirmation Notice -->
+              <div id="confirmation-notice" class="confirmation-notice" role="status" aria-live="polite" tabindex="-1">
+                <div class="confirmation-title">
+                  Enquiry recorded &mdash; Reference <span id="conf-ref" class="confirmation-ref"></span>
+                </div>
+                <p id="conf-body" class="confirmation-body"></p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================================================================
+       8. LIGHT EDITORIAL FOOTER (CRISP WHITE GROUND, 1PX BLACK TOP BORDER)
+       ====================================================================== -->
+  <footer class="site-footer no-print">
+    <div class="container">
+      <div class="footer-top">
+
+        <div>
+          <a href="#top" id="footer-brand-link" class="brand-link" aria-label="Cantwell Family Lawyers — Return to top">
+            <svg
+              class="brand-svg"
+              viewBox="0 0 306 66"
+              xmlns="http://www.w3.org/2000/svg"
+              role="img"
+              aria-labelledby="cfl-footer-logo-title"
+            >
+              <title id="cfl-footer-logo-title">Cantwell Family Lawyers</title>
+              <circle cx="31" cy="33" r="27" fill="#1569B2" stroke="#111315" stroke-width="1.6" />
+              <polygon points="31,30 13,54.5 49,54.5" fill="#FFFFFF" />
+              <path d="M14.5,51.5 L31,30 L42.5,11.5 L46.2,14.2" fill="none" stroke="#111315" stroke-width="1.5" />
+              <path d="M14.5,51.5 A26.5,26.5 0 0,0 48.2,50.8 L44.8,47.2" fill="none" stroke="#111315" stroke-width="1.5" />
+              <text x="73" y="35" font-family="'IBM Plex Sans', Helvetica, Arial, sans-serif" font-weight="700" font-size="29.5" letter-spacing="0.11em" fill="#111315">CANTWELL</text>
+              <text x="74.5" y="54.5" font-family="'IBM Plex Sans', Helvetica, Arial, sans-serif" font-weight="600" font-size="11.5" letter-spacing="0.33em" fill="#1569B2">FAMILY LAWYERS</text>
+            </svg>
+            <img id="footer-custom-logo" class="brand-custom-img" src="" alt="Cantwell Family Lawyers">
+          </a>
+
+          <p class="footer-blurb">
+            Melbourne family law practice led by Accredited Specialist Melissa Cantwell, advising clients across Victoria on all aspects of family and relationship law.
+          </p>
+
+          <div class="footer-logo-actions">
+            <button type="button" id="btn-download-logo" class="btn btn-white" style="min-height: 40px; padding: 0.45rem 0.95rem; font-size: 0.8125rem;">
+              Download Logo (.svg)
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Practice</h3>
+          <ul class="footer-nav-list">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#preparation-form">Preparation Form (CFL-01)</a></li>
+            <li><a href="#approach">Approach &amp; costs</a></li>
+            <li><a href="#contact">Contact &amp; consultation</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Melbourne Office</h3>
+          <ul class="footer-office-list tabular">
+            <li>Suite 4, 79 Chetwynd Street</li>
+            <li>North Melbourne VIC 3051</li>
+            <li><a href="tel:+61383792555">(03) 8379 2555</a></li>
+            <li><a href="mailto:info@cantwellfamilylawyers.com.au">info@cantwellfamilylawyers.com.au</a></li>
+            <li>Mon&ndash;Fri, 9:00 am &ndash; 5:00 pm</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- [DEMO LAYER 4/4] — remove for production -->
+      <p class="demo-footer-notice">
+        <strong>Demo preview.</strong> This page is a design demonstration prepared for Cantwell Family Lawyers. It is not operated by, endorsed by, or affiliated with the practice. The practice information shown is drawn from the practice's publicly listed website and is reproduced here only to show how the design would carry it.
+      </p>
+
+      <div class="footer-bottom">
+        <p>
+          Liability limited by a scheme approved under Professional Standards Legislation. Information on this website is general in nature, applies to Victoria and Commonwealth Australian family law, and does not constitute legal advice.
+        </p>
+        <p class="footer-copy-right tabular">
+          &copy; <span id="footer-year">2026</span> Cantwell Family Lawyers.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       VANILLA JAVASCRIPT — ZERO EXTERNAL DEPENDENCIES
+       ====================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* --------------------------------------------------------------------
+         1. QUICK EXIT SAFETY CONTROL (BUTTON + ESC KEY SHORTCUT)
+         -------------------------------------------------------------------- */
+      function triggerQuickExit() {
+        try {
+          // Replace current history entry so Back button does not immediately return here
+          window.location.replace('https://www.bom.gov.au');
+        } catch (err) {
+          window.location.href = 'https://www.bom.gov.au';
+        }
+      }
+
+      function initQuickExit() {
+        var exitBtn = document.getElementById('btn-quick-exit');
+        if (exitBtn) {
+          exitBtn.addEventListener('click', triggerQuickExit);
+        }
+
+        document.addEventListener('keydown', function (event) {
+          if (event.key !== 'Escape') return;
+
+          // If mobile menu drawer is open, close it first rather than exiting
+          var menuToggle = document.getElementById('menu-toggle');
+          if (menuToggle && menuToggle.getAttribute('aria-expanded') === 'true') {
+            return;
+          }
+
+          // Do not unexpectedly exit if user is actively typing in a form control
+          var activeTag = document.activeElement ? document.activeElement.tagName : '';
+          if (activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT') {
+            document.activeElement.blur();
+            return;
+          }
+
+          triggerQuickExit();
+        });
+      }
+
+      /* --------------------------------------------------------------------
+         2. MOBILE NAVIGATION DRAWER
+         -------------------------------------------------------------------- */
+      function initMobileMenu() {
+        var toggleBtn = document.getElementById('menu-toggle');
+        var drawer = document.getElementById('mobile-drawer');
+        if (!toggleBtn || !drawer) return;
+
+        function setOpen(open) {
+          drawer.classList.toggle('is-open', open);
+          toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          toggleBtn.textContent = open ? 'Close' : 'Menu';
+        }
+
+        toggleBtn.addEventListener('click', function () {
+          setOpen(toggleBtn.getAttribute('aria-expanded') !== 'true');
+        });
+
+        var links = drawer.querySelectorAll('a');
+        for (var i = 0; i < links.length; i++) {
+          links[i].addEventListener('click', function () {
+            setOpen(false);
+          });
+        }
+
+        document.addEventListener('keydown', function (event) {
+          if (event.key === 'Escape' && toggleBtn.getAttribute('aria-expanded') === 'true') {
+            event.stopImmediatePropagation();
+            setOpen(false);
+            toggleBtn.focus();
+          }
+        }, true);
+      }
+
+      /* --------------------------------------------------------------------
+         3. DISCREET EXACT LOGO IMAGE SWAP (HEADER & FOOTER)
+         -------------------------------------------------------------------- */
+      function initCustomLogoSwap() {
+        var input = document.getElementById('custom-logo-input');
+        var resetBtn = document.getElementById('btn-reset-logo');
+        var headerLink = document.getElementById('header-brand-link');
+        var footerLink = document.getElementById('footer-brand-link');
+        var headerImg = document.getElementById('header-custom-logo');
+        var footerImg = document.getElementById('footer-custom-logo');
+
+        if (!input || !headerLink || !footerLink) return;
+
+        input.addEventListener('change', function (event) {
+          var file = event.target.files && event.target.files[0];
+          if (!file) return;
+
+          try {
+            var reader = new FileReader();
+            reader.onload = function (ev) {
+              var src = ev.target.result;
+              if (headerImg) headerImg.src = src;
+              if (footerImg) footerImg.src = src;
+              headerLink.classList.add('has-custom-logo');
+              footerLink.classList.add('has-custom-logo');
+              if (resetBtn) resetBtn.classList.add('is-visible');
+            };
+            reader.readAsDataURL(file);
+          } catch (err) {
+            // Fail gracefully if FileReader is blocked
+          }
+        });
+
+        if (resetBtn) {
+          resetBtn.addEventListener('click', function () {
+            if (headerImg) headerImg.src = '';
+            if (footerImg) footerImg.src = '';
+            headerLink.classList.remove('has-custom-logo');
+            footerLink.classList.remove('has-custom-logo');
+            resetBtn.classList.remove('is-visible');
+            input.value = '';
+          });
+        }
+      }
+
+      /* --------------------------------------------------------------------
+         4. BLACK-AND-WHITE EDITORIAL PHOTO MOUNTS (FIG. 01, 02, 03)
+         -------------------------------------------------------------------- */
+      function initPhotoMounts() {
+        var inputs = document.querySelectorAll('.photo-input');
+        var removeBtns = document.querySelectorAll('.photo-remove-btn');
+
+        function setMountPhoto(mountId, file) {
+          var figure = document.getElementById('figure-' + mountId);
+          var stage = document.getElementById('stage-' + mountId);
+          var img = document.getElementById('img-' + mountId);
+          if (!figure || !stage || !img || !file) return;
+
+          try {
+            var reader = new FileReader();
+            reader.onload = function (ev) {
+              img.src = ev.target.result;
+              figure.classList.add('has-photo');
+              stage.classList.add('has-photo');
+            };
+            reader.readAsDataURL(file);
+          } catch (err) {
+            // Ignore read error gracefully
+          }
+        }
+
+        for (var i = 0; i < inputs.length; i++) {
+          inputs[i].addEventListener('change', function (event) {
+            var el = event.target;
+            var file = el.files && el.files[0];
+            var mountId = el.getAttribute('data-mount');
+            if (file && mountId) {
+              setMountPhoto(mountId, file);
+            }
+          });
+        }
+
+        for (var j = 0; j < removeBtns.length; j++) {
+          removeBtns[j].addEventListener('click', function (event) {
+            var mountId = event.currentTarget.getAttribute('data-remove');
+            var figure = document.getElementById('figure-' + mountId);
+            var stage = document.getElementById('stage-' + mountId);
+            var img = document.getElementById('img-' + mountId);
+
+            if (img) img.src = '';
+            if (figure) figure.classList.remove('has-photo');
+            if (stage) stage.classList.remove('has-photo');
+
+            var matched = document.querySelectorAll('.photo-input[data-mount="' + mountId + '"]');
+            for (var k = 0; k < matched.length; k++) {
+              matched[k].value = '';
+            }
+          });
+        }
+      }
+
+      /* --------------------------------------------------------------------
+         5. FORM CFL-01 — INITIAL CONSULTATION CHECKLIST ENGINE
+         -------------------------------------------------------------------- */
+      var CFL_DATA = {
+        separation: {
+          title: 'Separation & Divorce',
+          selectValue: 'Separation & Divorce',
+          statutoryTitle: 'Statutory Time Limit & Practice Note — Divorce (Family Law Act 1975)',
+          statutoryText: 'To apply for a divorce in Australia, spouses must have been separated for at least 12 continuous months. Separation can occur under one roof if supported by corroborating affidavit evidence. Once a Divorce Order takes effect, a strict 12-month statutory limitation period commences under s 44(3) for filing property settlement or spousal maintenance proceedings.',
+          items: [
+            {
+              title: 'Official Marriage Certificate (and English translation if applicable)',
+              detail: 'A copy of the Registry Marriage Certificate. If not in English, a certified translation and translator affidavit will be required for filing.'
+            },
+            {
+              title: 'Key relationship dates',
+              detail: 'Dates of cohabitation, marriage, separation, and whether you and your spouse remained living under the same roof for any period after separation.'
+            },
+            {
+              title: 'Citizenship or Australian residency details',
+              detail: 'Passport, citizenship certificate, or visa details confirming at least one party meets Australian jurisdiction requirements for the FCFCOA.'
+            },
+            {
+              title: 'Summary of care arrangements for children under 18',
+              detail: 'Current living arrangements, schooling, health, and financial support details, which the Court must be satisfied are proper before granting divorce.'
+            },
+            {
+              title: 'Prior court orders, wills, or beneficiary nominations',
+              detail: 'Note any existing Family Violence Intervention Orders, parenting orders, joint property titles, wills, or superannuation nominations requiring review upon separation.'
+            }
+          ]
+        },
+        property: {
+          title: 'Property & Financial',
+          selectValue: 'Property & Financial',
+          statutoryTitle: 'Statutory Time Limit & Disclosure Note — Property Settlements',
+          statutoryText: 'Married parties have 12 months from the date a Divorce Order takes effect to apply to the Court for property orders (s 44(3)); de facto partners have 2 years from the date of separation (s 44(5)). Under the Federal Circuit and Family Court of Australia Rules, both parties owe an ongoing duty of full and frank financial disclosure from pre-action negotiations onwards.',
+          items: [
+            {
+              title: 'Schedule of real estate, mortgages & estimated values',
+              detail: 'Addresses of the family home and any investment properties, current loan balances, title ownership (sole, joint, or trust), and recent rates notices.'
+            },
+            {
+              title: 'Recent superannuation member statements',
+              detail: 'Latest statements for both parties (including SMSF financials if applicable) to assess superannuation splitting options.'
+            },
+            {
+              title: 'Tax returns, payslips & business financial statements',
+              detail: 'Last two to three years of personal tax returns, notices of assessment, and financial statements or trust deeds for any company or family trust.'
+            },
+            {
+              title: 'Bank accounts, shares, vehicles & liabilities',
+              detail: 'Current approximate balances for savings, offset accounts, share portfolios, credit cards, personal loans, and tax debts.'
+            },
+            {
+              title: 'Summary of initial, inheritances & post-separation contributions',
+              detail: 'Brief notes on assets brought into the relationship, gifts or inheritances received, and non-financial/homemaker contributions.'
+            }
+          ]
+        },
+        parenting: {
+          title: 'Parenting & Children',
+          selectValue: 'Parenting & Children',
+          statutoryTitle: 'Statutory Pre-Action Requirement — Family Dispute Resolution (s 60I)',
+          statutoryText: 'Before filing an application for parenting orders in the Federal Circuit and Family Court of Australia, parents are generally required to attempt Family Dispute Resolution (FDR) and obtain a section 60I certificate, unless a statutory exemption applies (such as urgency, family violence, or child safety risk). All parenting decisions are governed by the best interests of the child under Part VII of the Family Law Act 1975.',
+          items: [
+            {
+              title: 'Children\'s dates of birth, schooling & care routine',
+              detail: 'Current school or kindergarten details, weekly care schedule, extracurricular activities, and any specific medical or developmental needs.'
+            },
+            {
+              title: 'Existing Parenting Plans, Consent Orders, or court documents',
+              detail: 'Copies of any previous written parenting agreements, FCFCOA orders, or Victorian Intervention Orders affecting contact or changeover.'
+            },
+            {
+              title: 'Section 60I certificate or mediation correspondence',
+              detail: 'Any certificate or invitation letters from a registered Family Dispute Resolution practitioner (such as Relationships Australia or a private FDRP).'
+            },
+            {
+              title: 'Proposed living & holiday care arrangements',
+              detail: 'An outline of the regular term-time schedule, school holiday split, special occasions, and communication arrangements you consider workable.'
+            },
+            {
+              title: 'Child support assessment & schooling expenses',
+              detail: 'Latest Services Australia (Child Support) assessment notice, private school fee arrangements, or health insurance details.'
+            }
+          ]
+        },
+        agreements: {
+          title: 'Financial Agreements',
+          selectValue: 'Financial Agreements',
+          statutoryTitle: 'Statutory Validity Requirement — Independent Legal Advice (s 90G / s 90UJ)',
+          statutoryText: 'For a Binding Financial Agreement (prenuptial, cohabitation, or post-separation) to be legally enforceable under section 90G (marriage) or section 90UJ (de facto) of the Family Law Act 1975, both parties must receive independent legal advice on the effect of the agreement on their rights and its advantages and disadvantages, confirmed by signed solicitor certificates.',
+          items: [
+            {
+              title: 'Stage of relationship & agreement purpose',
+              detail: 'Confirm whether the agreement is before marriage (prenuptial), during a marriage/de facto relationship, or recording a post-separation settlement.'
+            },
+            {
+              title: 'Complete personal balance sheet for both parties',
+              detail: 'Accurate schedule of assets, superannuation, trusts, business interests, and liabilities to ensure full financial disclosure within the agreement.'
+            },
+            {
+              title: 'Intended treatment of pre-existing and future assets',
+              detail: 'How separate property, joint acquisitions, inheritances, business growth, and potential spousal maintenance are intended to be treated.'
+            },
+            {
+              title: 'Draft agreement or proposed terms (if already prepared)',
+              detail: 'Any draft Binding Financial Agreement sent by the other party\'s solicitor, together with correspondence noting proposed signing timelines.'
+            },
+            {
+              title: 'Upcoming marriage date or commercial deadlines',
+              detail: 'Allow sufficient lead time before a wedding date so neither party faces time pressure that could later raise unconscionability or duress arguments.'
+            }
+          ]
+        },
+        mediation: {
+          title: 'Mediation & Safety',
+          selectValue: 'Mediation & Safety',
+          statutoryTitle: 'Practice Note — Safety Planning, Intervention Orders & Pre-Action Steps',
+          statutoryText: 'Where family violence or personal safety concerns exist, mediation may not be appropriate or may proceed only via shuttle format with legal representation. Victorian Family Violence Intervention Orders (FVIOs) are heard in the Magistrates\' Court of Victoria, and the FCFCOA provides dedicated risk screening and urgent hearing pathways where safety exemptions apply.',
+          items: [
+            {
+              title: 'Safe contact preferences & communication boundaries',
+              detail: 'Specify a safe telephone number, private email address, and whether direct contact with the other party should occur only through solicitors.'
+            },
+            {
+              title: 'Existing Family Violence Intervention Orders or police reports',
+              detail: 'Copies of any Interim or Final Intervention Order, Police Family Violence Safety Notice, or Magistrates\' Court hearing dates.'
+            },
+            {
+              title: 'Dated summary of key incidents or urgent concerns',
+              detail: 'A concise chronological note of safety issues, financial control concerns, or urgent parenting/property preservation risks.'
+            },
+            {
+              title: 'Mediation proposals or solicitor correspondence received',
+              detail: 'Any letter of offer, pre-action notice, or mediator nomination received from the other party or their lawyers.'
+            },
+            {
+              title: 'Key outcomes sought at mediation or urgent hearing',
+              detail: 'Short-term practical priorities (housing occupancy, interim financial support, safe changeover) and longer-term settlement parameters.'
+            }
+          ]
+        }
+      };
+
+      var cflState = {
+        activeCategory: 'separation',
+        checked: {
+          separation: [false, false, false, false, false],
+          property: [false, false, false, false, false],
+          parenting: [false, false, false, false, false],
+          agreements: [false, false, false, false, false],
+          mediation: [false, false, false, false, false]
+        }
+      };
+
+      function updateCflCounter() {
+        var counterEl = document.getElementById('cfl-counter');
+        var fillEl = document.getElementById('cfl-progress-fill');
+        var clearBtn = document.getElementById('btn-clear-cfl-ticks');
+        var arr = cflState.checked[cflState.activeCategory];
+        var total = arr.length;
+        var done = 0;
+
+        for (var i = 0; i < total; i++) {
+          if (arr[i]) done += 1;
+        }
+
+        if (counterEl) {
+          counterEl.textContent = done + ' of ' + total + ' items ready';
+          counterEl.classList.toggle('is-complete', done === total);
+        }
+
+        if (fillEl) {
+          fillEl.style.width = Math.round((done / total) * 100) + '%';
+        }
+
+        if (clearBtn) {
+          clearBtn.classList.toggle('is-hidden', done === 0);
+        }
+      }
+
+      function renderCflChecklist(categoryKey) {
+        cflState.activeCategory = categoryKey;
+        var data = CFL_DATA[categoryKey];
+        if (!data) return;
+
+        // Sync tab states
+        var tabs = document.querySelectorAll('.cfl-tab');
+        for (var i = 0; i < tabs.length; i++) {
+          var isSelected = tabs[i].getAttribute('data-category') === categoryKey;
+          tabs[i].setAttribute('aria-selected', isSelected ? 'true' : 'false');
+        }
+
+        var panel = document.getElementById('cfl-checklist-panel');
+        if (panel) {
+          panel.setAttribute('aria-labelledby', 'tab-' + categoryKey);
+        }
+
+        var partTitle = document.getElementById('cfl-part-b-title');
+        if (partTitle) {
+          partTitle.textContent = 'Part B \u2014 ' + data.title + ' Items';
+        }
+
+        var statTitle = document.getElementById('cfl-statutory-title');
+        var statText = document.getElementById('cfl-statutory-text');
+        if (statTitle) statTitle.textContent = data.statutoryTitle;
+        if (statText) statText.textContent = data.statutoryText;
+
+        var rowsContainer = document.getElementById('cfl-rows-container');
+        if (!rowsContainer) return;
+        rowsContainer.innerHTML = '';
+
+        data.items.forEach(function (item, idx) {
+          var isChecked = Boolean(cflState.checked[categoryKey][idx]);
+          var numStr = '0' + (idx + 1);
+          var inputId = 'cfl01-' + categoryKey + '-' + idx;
+
+          var row = document.createElement('div');
+          row.className = 'cfl-row' + (isChecked ? ' is-checked' : '');
+
+          var numCol = document.createElement('div');
+          numCol.className = 'cfl-row-num';
+          numCol.textContent = numStr;
+
+          var checkCell = document.createElement('label');
+          checkCell.className = 'cfl-check-cell';
+          checkCell.setAttribute('for', inputId);
+
+          var checkbox = document.createElement('input');
+          checkbox.type = 'checkbox';
+          checkbox.id = inputId;
+          checkbox.checked = isChecked;
+          checkbox.setAttribute('aria-label', 'Mark item ' + numStr + ' ready: ' + item.title);
+
+          var box = document.createElement('span');
+          box.className = 'cfl-checkbox-box';
+          box.setAttribute('aria-hidden', 'true');
+          box.innerHTML =
+            '<svg class="cfl-tick-svg" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg">' +
+            '<polyline points="2,6.5 4.8,9.2 10,3.2" stroke-linecap="square" stroke-linejoin="miter" />' +
+            '</svg>';
+
+          checkCell.appendChild(checkbox);
+          checkCell.appendChild(box);
+
+          var label = document.createElement('label');
+          label.className = 'cfl-row-label';
+          label.setAttribute('for', inputId);
+
+          var titleSpan = document.createElement('span');
+          titleSpan.className = 'cfl-item-title';
+          titleSpan.textContent = item.title;
+
+          var descSpan = document.createElement('span');
+          descSpan.className = 'cfl-item-desc';
+          descSpan.textContent = item.detail;
+
+          label.appendChild(titleSpan);
+          label.appendChild(descSpan);
+
+          checkbox.addEventListener('change', function () {
+            cflState.checked[categoryKey][idx] = checkbox.checked;
+            row.classList.toggle('is-checked', checkbox.checked);
+            updateCflCounter();
+          });
+
+          row.appendChild(numCol);
+          row.appendChild(checkCell);
+          row.appendChild(label);
+          rowsContainer.appendChild(row);
+        });
+
+        updateCflCounter();
+      }
+
+      function buildCflSummaryText() {
+        var key = cflState.activeCategory;
+        var data = CFL_DATA[key];
+        var states = cflState.checked[key];
+        var ready = [];
+        var remaining = [];
+
+        data.items.forEach(function (item, idx) {
+          var line = '  ' + (states[idx] ? '[x] ' : '[ ] ') + '0' + (idx + 1) + '. ' + item.title;
+          if (states[idx]) {
+            ready.push(line);
+          } else {
+            remaining.push(line);
+          }
+        });
+
+        var out = [
+          'FORM CFL-01 — INITIAL CONSULTATION PREPARATION SUMMARY',
+          'Matter category: ' + data.title,
+          'Items ready: ' + ready.length + ' of ' + data.items.length,
+          ''
+        ];
+
+        if (ready.length > 0) {
+          out.push('Items gathered:');
+          out.push(ready.join('\n'));
+        }
+        if (remaining.length > 0) {
+          out.push('Items still to gather or discuss:');
+          out.push(remaining.join('\n'));
+        }
+        out.push('');
+        out.push('Additional context or key dates:');
+        return out.join('\n');
+      }
+
+      function initFormCfl01() {
+        var tabs = document.querySelectorAll('.cfl-tab');
+        for (var i = 0; i < tabs.length; i++) {
+          tabs[i].addEventListener('click', function (event) {
+            var cat = event.currentTarget.getAttribute('data-category');
+            if (cat && CFL_DATA[cat]) {
+              renderCflChecklist(cat);
+            }
+          });
+        }
+
+        var clearBtn = document.getElementById('btn-clear-cfl-ticks');
+        if (clearBtn) {
+          clearBtn.addEventListener('click', function () {
+            cflState.checked[cflState.activeCategory] = [false, false, false, false, false];
+            renderCflChecklist(cflState.activeCategory);
+          });
+        }
+
+        var printBtn = document.getElementById('btn-print-cfl');
+        if (printBtn) {
+          printBtn.addEventListener('click', function () {
+            var printDateLine = document.getElementById('print-date-line');
+            if (printDateLine) {
+              var formatted = new Date().toLocaleDateString('en-AU', {
+                day: 'numeric',
+                month: 'short',
+                year: 'numeric'
+              });
+              printDateLine.textContent = 'Tel (03) 8379 2555 \u00b7 Printed ' + formatted;
+            }
+            try {
+              window.print();
+            } catch (err) {
+              // Fail gracefully if print dialog is restricted in iframe preview
+            }
+          });
+        }
+
+        var attachBtn = document.getElementById('btn-attach-cfl');
+        if (attachBtn) {
+          attachBtn.addEventListener('click', function () {
+            var catSelect = document.getElementById('enq-category');
+            var overviewEl = document.getElementById('enq-overview');
+            var notice = document.getElementById('attached-notice');
+            var statusNote = document.getElementById('cfl-footer-status');
+            var contactSec = document.getElementById('contact');
+
+            var data = CFL_DATA[cflState.activeCategory];
+            if (catSelect && data) {
+              catSelect.value = data.selectValue;
+              catSelect.setAttribute('aria-invalid', 'false');
+              var errCat = document.getElementById('err-category');
+              if (errCat) errCat.textContent = '';
+            }
+
+            if (overviewEl) {
+              overviewEl.value = buildCflSummaryText();
+              overviewEl.setAttribute('aria-invalid', 'false');
+              var errOverview = document.getElementById('err-overview');
+              if (errOverview) errOverview.textContent = '';
+            }
+
+            if (notice) notice.classList.add('is-visible');
+            if (statusNote) statusNote.textContent = 'Checklist summary attached to the confidential enquiry form below.';
+
+            if (contactSec) {
+              contactSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+
+            setTimeout(function () {
+              var nameInput = document.getElementById('enq-name');
+              if (nameInput && !nameInput.value.trim()) {
+                nameInput.focus({ preventScroll: true });
+              } else if (overviewEl) {
+                overviewEl.focus({ preventScroll: true });
+              }
+            }, 450);
+          });
+        }
+
+        // Practice area jump links into Form CFL-01
+        var jumpBtns = document.querySelectorAll('.practice-jump-btn');
+        for (var j = 0; j < jumpBtns.length; j++) {
+          jumpBtns[j].addEventListener('click', function (event) {
+            var targetCat = event.currentTarget.getAttribute('data-open-cfl');
+            if (targetCat && CFL_DATA[targetCat]) {
+              renderCflChecklist(targetCat);
+            }
+            var formSec = document.getElementById('preparation-form');
+            if (formSec) {
+              formSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          });
+        }
+
+        renderCflChecklist('separation');
+      }
+
+      /* --------------------------------------------------------------------
+         6. AREAS OF PRACTICE FILTER & 2-COLUMN RULE SYNC
+         -------------------------------------------------------------------- */
+      function initServicesFilter() {
+        var filterBtns = document.querySelectorAll('.filter-btn');
+        var entries = document.querySelectorAll('.practice-entry');
+        var countEl = document.getElementById('services-count');
+
+        function applyFilter(filterKey) {
+          var visibleCount = 0;
+
+          for (var i = 0; i < entries.length; i++) {
+            var groups = (entries[i].getAttribute('data-groups') || '').split(' ');
+            var match = filterKey === 'all' || groups.indexOf(filterKey) !== -1;
+
+            entries[i].classList.toggle('is-hidden', !match);
+            entries[i].classList.remove('is-right-col');
+
+            if (match) {
+              visibleCount += 1;
+              if (visibleCount % 2 === 0) {
+                entries[i].classList.add('is-right-col');
+              }
+            }
+          }
+
+          for (var j = 0; j < filterBtns.length; j++) {
+            var active = filterBtns[j].getAttribute('data-filter') === filterKey;
+            filterBtns[j].classList.toggle('is-active', active);
+            filterBtns[j].setAttribute('aria-pressed', active ? 'true' : 'false');
+          }
+
+          if (countEl) {
+            countEl.textContent = 'Showing ' + visibleCount + ' of ' + entries.length + ' areas';
+          }
+        }
+
+        for (var k = 0; k < filterBtns.length; k++) {
+          filterBtns[k].addEventListener('click', function (event) {
+            applyFilter(event.currentTarget.getAttribute('data-filter') || 'all');
+          });
+        }
+
+        applyFilter('all');
+      }
+
+      /* --------------------------------------------------------------------
+         7. IFRAME-SAFE CLIPBOARD COPY HELPER (document.execCommand)
+         -------------------------------------------------------------------- */
+      function copyTextSafely(text) {
+        var textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.top = '-9999px';
+        textarea.style.left = '-9999px';
+        document.body.appendChild(textarea);
+        textarea.focus();
+        textarea.select();
+
+        var copied = false;
+        try {
+          copied = document.execCommand('copy');
+        } catch (err) {
+          copied = false;
+        }
+        document.body.removeChild(textarea);
+        return copied;
+      }
+
+      function initCopyButtons() {
+        var buttons = document.querySelectorAll('.copy-btn');
+        for (var i = 0; i < buttons.length; i++) {
+          (function (btn) {
+            var resetTimer = null;
+            btn.addEventListener('click', function () {
+              var targetId = btn.getAttribute('data-copy-target');
+              var targetEl = targetId ? document.getElementById(targetId) : null;
+              if (!targetEl) return;
+
+              var ok = copyTextSafely(targetEl.textContent.trim());
+              if (ok) {
+                btn.textContent = 'Copied';
+                btn.classList.add('is-copied');
+              }
+
+              if (resetTimer) clearTimeout(resetTimer);
+              resetTimer = setTimeout(function () {
+                btn.textContent = 'Copy';
+                btn.classList.remove('is-copied');
+              }, 2000);
+            });
+          })(buttons[i]);
+        }
+      }
+
+      /* --------------------------------------------------------------------
+         8. CONFIDENTIAL ENQUIRY FORM VALIDATION & LIVE CONFIRMATION
+         -------------------------------------------------------------------- */
+      function initEnquiryForm() {
+        var form = document.getElementById('enquiry-form');
+        var resetBtn = document.getElementById('btn-reset-enquiry');
+        var clearAttachedBtn = document.getElementById('btn-clear-attached');
+        var attachedNotice = document.getElementById('attached-notice');
+        var confirmationNotice = document.getElementById('confirmation-notice');
+        var confRef = document.getElementById('conf-ref');
+        var confBody = document.getElementById('conf-body');
+
+        if (!form) return;
+
+        var fields = {
+          name: document.getElementById('enq-name'),
+          phone: document.getElementById('enq-phone'),
+          email: document.getElementById('enq-email'),
+          category: document.getElementById('enq-category'),
+          overview: document.getElementById('enq-overview'),
+          privacy: document.getElementById('enq-privacy')
+        };
+
+        var errors = {
+          name: document.getElementById('err-name'),
+          phone: document.getElementById('err-phone'),
+          email: document.getElementById('err-email'),
+          category: document.getElementById('err-category'),
+          overview: document.getElementById('err-overview'),
+          privacy: document.getElementById('err-privacy')
+        };
+
+        function setFieldError(key, msg) {
+          if (fields[key]) {
+            fields[key].setAttribute('aria-invalid', msg ? 'true' : 'false');
+          }
+          if (errors[key]) {
+            errors[key].textContent = msg || '';
+          }
+        }
+
+        function clearAllErrors() {
+          ['name', 'phone', 'email', 'category', 'overview', 'privacy'].forEach(function (k) {
+            setFieldError(k, '');
+          });
+        }
+
+        ['name', 'phone', 'email', 'overview'].forEach(function (k) {
+          if (!fields[k]) return;
+          fields[k].addEventListener('input', function () {
+            if (fields[k].value.trim()) setFieldError(k, '');
+          });
+        });
+
+        if (fields.category) {
+          fields.category.addEventListener('change', function () {
+            if (fields.category.value) setFieldError('category', '');
+          });
+        }
+
+        if (fields.privacy) {
+          fields.privacy.addEventListener('change', function () {
+            if (fields.privacy.checked) setFieldError('privacy', '');
+          });
+        }
+
+        if (clearAttachedBtn && attachedNotice) {
+          clearAttachedBtn.addEventListener('click', function () {
+            attachedNotice.classList.remove('is-visible');
+          });
+        }
+
+        if (resetBtn) {
+          resetBtn.addEventListener('click', function () {
+            form.reset();
+            clearAllErrors();
+            if (attachedNotice) attachedNotice.classList.remove('is-visible');
+            if (confirmationNotice) confirmationNotice.classList.remove('is-visible');
+          });
+        }
+
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          clearAllErrors();
+
+          var nameVal = fields.name.value.trim();
+          var phoneVal = fields.phone.value.trim();
+          var emailVal = fields.email.value.trim();
+          var catVal = fields.category.value.trim();
+          var overviewVal = fields.overview.value.trim();
+          var privacyChecked = fields.privacy.checked;
+
+          var windowEl = form.querySelector('input[name="callbackWindow"]:checked');
+          var callbackWindow = windowEl ? windowEl.value : 'Morning';
+
+          var firstInvalid = null;
+
+          if (!nameVal) {
+            setFieldError('name', 'Please enter your full name.');
+            firstInvalid = firstInvalid || fields.name;
+          }
+
+          if (callbackWindow !== 'Email only' && phoneVal && phoneVal.replace(/[^0-9+]/g, '').length < 8) {
+            setFieldError('phone', 'Please enter a valid Australian or international phone number, or select Email only.');
+            firstInvalid = firstInvalid || fields.phone;
+          }
+
+          if (!emailVal || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+            setFieldError('email', 'Please enter a valid private email address.');
+            firstInvalid = firstInvalid || fields.email;
+          }
+
+          if (!catVal) {
+            setFieldError('category', 'Please select a matter category.');
+            firstInvalid = firstInvalid || fields.category;
+          }
+
+          if (!overviewVal || overviewVal.length < 10) {
+            setFieldError('overview', 'Please enter a brief overview of your matter (at least 10 characters).');
+            firstInvalid = firstInvalid || fields.overview;
+          }
+
+          if (!privacyChecked) {
+            setFieldError('privacy', 'Please confirm the privacy acknowledgement before submitting.');
+            firstInvalid = firstInvalid || fields.privacy;
+          }
+
+          if (firstInvalid) {
+            if (confirmationNotice) confirmationNotice.classList.remove('is-visible');
+            firstInvalid.focus();
+            return;
+          }
+
+          var ref = 'CFL-' + String(Math.floor(100000 + Math.random() * 900000));
+          if (confRef) confRef.textContent = ref;
+          if (confBody) {
+            confBody.textContent =
+              'Thank you, ' + nameVal + '. Your ' + catVal + ' enquiry (preferred contact: ' + callbackWindow + ') has been validated and prepared for info@cantwellfamilylawyers.com.au. For urgent family law or court deadlines, telephone our North Melbourne office directly on (03) 8379 2555.';
+          }
+
+          if (confirmationNotice) {
+            confirmationNotice.classList.add('is-visible');
+            confirmationNotice.focus();
+          }
+        });
+      }
+
+      /* --------------------------------------------------------------------
+         9. DOWNLOAD VECTOR LOGO (.SVG) EXPORT
+         -------------------------------------------------------------------- */
+      function initLogoDownload() {
+        var btn = document.getElementById('btn-download-logo');
+        if (!btn) return;
+
+        btn.addEventListener('click', function () {
+          try {
+            var svgSource = [
+              '<?xml version="1.0" encoding="UTF-8"?>',
+              '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 306 66" width="612" height="132">',
+              '  <title>Cantwell Family Lawyers</title>',
+              '  <circle cx="31" cy="33" r="27" fill="#1569B2" stroke="#111315" stroke-width="1.6"/>',
+              '  <polygon points="31,30 13,54.5 49,54.5" fill="#FFFFFF"/>',
+              '  <path d="M14.5,51.5 L31,30 L42.5,11.5 L46.2,14.2" fill="none" stroke="#111315" stroke-width="1.5"/>',
+              '  <path d="M14.5,51.5 A26.5,26.5 0 0,0 48.2,50.8 L44.8,47.2" fill="none" stroke="#111315" stroke-width="1.5"/>',
+              '  <text x="73" y="35" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="29.5" letter-spacing="0.11em" fill="#111315">CANTWELL</text>',
+              '  <text x="74.5" y="54.5" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="11.5" letter-spacing="0.33em" fill="#1569B2">FAMILY LAWYERS</text>',
+              '</svg>'
+            ].join('\n');
+
+            var blob = new Blob([svgSource], { type: 'image/svg+xml;charset=utf-8' });
+            var url = URL.createObjectURL(blob);
+            var link = document.createElement('a');
+            link.href = url;
+            link.download = 'cantwell-family-lawyers-logo.svg';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            setTimeout(function () {
+              URL.revokeObjectURL(url);
+            }, 1000);
+          } catch (err) {
+            // Fail gracefully if blob downloads are restricted
+          }
+        });
+      }
+
+      /* --------------------------------------------------------------------
+         10. INITIALISE ON DOM READY
+         -------------------------------------------------------------------- */
+      document.addEventListener('DOMContentLoaded', function () {
+        initQuickExit();
+        initMobileMenu();
+        initCustomLogoSwap();
+        initPhotoMounts();
+        initFormCfl01();
+        initServicesFilter();
+        initCopyButtons();
+        initEnquiryForm();
+        initLogoDownload();
+
+        var yearEl = document.getElementById('footer-year');
+        if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+      });
+    })();
+  </script>
+</body>
+</html>
